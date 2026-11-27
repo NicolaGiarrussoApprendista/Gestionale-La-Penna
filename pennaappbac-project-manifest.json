@@ -1,0 +1,153 @@
+{
+  "project": "Pennaappbac",
+  "description": "Complete webapp for restaurant/food service business management",
+  "version": "1.0.0",
+  "created": "2026-11-23",
+  "status": "Skills & Architecture Complete - Ready for Implementation",
+  "skills": [
+    {
+      "id": "sk_pBUgR06G0FJ_",
+      "slug": "pennaappbac-restaurant-suite-17d5d9810f33",
+      "file": "pennaappbac-restaurant-suite.skill.md",
+      "role": "Orchestrator / Suite principale"
+    },
+    {
+      "id": "sk_sryiO3TNVDV6",
+      "slug": "food-cost-calculator-949b89554953",
+      "file": "food-cost-calculator.skill.md",
+      "role": "Calcolo costi ricette e piatti"
+    },
+    {
+      "id": "sk_2AIHJ2XKCBSO",
+      "slug": "menu-manager-93bf4a089906",
+      "file": "menu-manager.skill.md",
+      "role": "Gestione menù stagionali e giornalieri"
+    },
+    {
+      "id": "sk_zn04NhCsmmgL",
+      "slug": "inventory-procurement-d897682873ac",
+      "file": "inventory-procurement.skill.md",
+      "role": "Inventario, barcode, fornitori, prezzi"
+    },
+    {
+      "id": "sk_wdwMyQDt4aNp",
+      "slug": "production-processes-2092b545f800",
+      "file": "production-processes.skill.md",
+      "role": "Processi produttivi, porzioni, scarti"
+    },
+    {
+      "id": "sk_SbVRCh7mpQo9",
+      "slug": "marketing-sales-7a068a149b8f",
+      "file": "marketing-sales.skill.md",
+      "role": "Marketing, vendite, campagne, engagement"
+    },
+    {
+      "id": "sk_cZOc2WX3UfTc",
+      "slug": "finance-investments-50deac30754d",
+      "file": "finance-investments.skill.md",
+      "role": "Finanze, budget, investimenti, ROI"
+    },
+    {
+      "id": "sk_p6dS5HkaQddC",
+      "slug": "team-operations-093944a40525",
+      "file": "team-operations.skill.md",
+      "role": "Squadra, turni, performance, igiene"
+    },
+    {
+      "id": "sk__UIDdtw1mx4j",
+      "slug": "pennaapp-hr-back-9102b5979990",
+      "file": "pennaappbac-hr-back.skill.md",
+      "role": "HR: orari, ferie, turnazioni 33%/36%"
+    },
+    {
+      "id": "sk_d2bWIJxGaXo7",
+      "slug": "menu-seasonal-creator-e9fda5fd48fa",
+      "file": "pennaappbac-menu-seasonal.skill.md",
+      "role": "Menù stagionali stampabili (8 sezioni)"
+    },
+    {
+      "id": "sk_fBFLjEm06XUa",
+      "slug": "daily-menus-generator-13f827e2cebe",
+      "file": "pennaappbac-daily-menus.skill.md",
+      "role": "Menù giornalieri (macellaio/pescatore/chef)"
+    },
+    {
+      "id": "sk_KroAMlhyIibg",
+      "slug": "event-menus-creator-7744ea0a1933",
+      "file": "pennaappbac-event-menus.skill.md",
+      "role": "Menù eventi esterni (matrimoni, corporate)"
+    },
+    {
+      "id": "sk_U_cXAFZctGwF",
+      "slug": "food-beverage-pairing-f2b4612e45c8",
+      "file": "pennaappbac-food-beverage-pairing.skill.md",
+      "role": "Abbinamenti F&B + Token economy sala"
+    },
+    {
+      "id": "sk_0KWhuY0G3zBu",
+      "slug": "food-cost-excel-link-4074f44ae7e5",
+      "file": "pennaappbac-food-cost-excel.skill.md",
+      "role": "Excel + DDT automatico + prezzi real-time"
+    }
+  ],
+  "agentic_loops": [
+    {
+      "name": "Daily Operational Loop",
+      "file": "pennaappbac-agentic-loop-daily.md",
+      "trigger": "Cron 23:00 daily or manual",
+      "phases": 3,
+      "duration_min": 60
+    },
+    {
+      "name": "Weekly HR & Turnazioni Loop",
+      "file": "pennaappbac-agentic-loop-weekly.md",
+      "trigger": "Cron Sunday 20:00",
+      "phases": 4,
+      "duration_min": 120
+    }
+  ],
+  "make_scenarios": [
+    {
+      "name": "Daily Operational Loop",
+      "file": "pennaappbac-make-scenario-daily.json",
+      "trigger": "0 23 * * *",
+      "modules": 12,
+      "key_integrations": ["POS API", "Supabase", "Pennaapp API", "Email", "Telegram/WhatsApp"]
+    },
+    {
+      "name": "Weekly Turnazioni & Seasonal Check",
+      "file": "pennaappbac-make-scenario-weekly.json",
+      "trigger": "0 20 * * 0",
+      "modules": 9,
+      "key_integrations": ["Pennaapp API", "Supabase", "Email", "HR Back", "Menu Seasonal"]
+    },
+    {
+      "name": "Monthly Finance & Token Settlement",
+      "file": "pennaappbac-make-scenario-monthly.json",
+      "trigger": "0 9 1 * *",
+      "modules": 10,
+      "key_integrations": ["Supabase", "Pennaapp API", "Email", "Finance", "Token Economy"]
+    },
+    {
+      "name": "Seasonal Menu Change (4x year)",
+      "file": "pennaappbac-make-scenario-seasonal.json",
+      "trigger": "0 6 1 3,6,9,12 *",
+      "modules": 9,
+      "key_integrations": ["Pennaapp API", "POS API", "Email", "Messaging", "Menu Seasonal", "Wine Cellar"]
+    }
+  ],
+  "architecture_files": [
+    "pennaappbac-master-overview.md",
+    "pennaappbac-agentic-loop-daily.md",
+    "pennaappbac-agentic-loop-weekly.md"
+  ],
+  "next_steps": [
+    "Import skills into n8n/workflow engine",
+    "Setup Supabase/PostgreSQL database schema",
+    "Build Pennaapp UI/UX (React/Vue + mobile-first)",
+    "Connect POS system API",
+    "Configure Make.com scenarios with real credentials",
+    "Beta test with pilot restaurant",
+    "Iterate based on feedback"
+  ]
+}

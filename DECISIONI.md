@@ -1,0 +1,83 @@
+# DECISIONI — Pennaapp gestionale
+
+Registro unico e canonico. Ogni scelta è scritta qui con data; se una skill o un vecchio file dice qualcosa di diverso, **vale questo file** e il vecchio file va aggiornato.
+
+Aggiornato il: 2026-11-26
+
+## Decisioni prese
+
+| ID | Data | Decisione | Origine | Conseguenza |
+|---|---|---|---|---|
+| D01 | 2026-11-26 | Uso interno prima, vendita ad altri ristoranti dopo | Risposta 1 | `tenant_id` in ogni tabella fin dal giorno 1, anche con un solo locale |
+| D02 | 2026-11-26 | Primo modulo: magazzino e prezzi | Risposta 2 | Fase 1-2 della guida; sblocca food cost e menù |
+| D03 | 2026-11-26 | Prezzo corrente = prezzo listino dell'**ultima fattura** | Risposta 3 | La logica di `elabora fatture` diventa funzione DB; il DDT resta movimento di giacenza |
+| D04 | 2026-11-26 | Vendite da POS con API | Risposta 4 | Adapter `vendite` progettato ora, connettore dopo il modulo 1; nessun POS specifico ancora dichiarato |
+| D05 | 2026-11-26 | Ritmo ibrido: una sessione lunga di architettura + 30 min/giorno | Risposta 5 | Questa sessione scrive i documenti; poi `STATO.md` guida ogni giorno |
+| D06 | 2026-11-26 | Supabase del progetto `Pennapp` come unico database | Risposta 6 | Nuove migrazioni nello stesso progetto; nessun DB parallelo |
+| D07 | 2026-11-26 | Aggiornare **tutte** le colonne derivate della `LEGENDA` | Risposta 7 | Formule vere prese da `aggiorna-prezzi.js` (vedi sotto), non i moltiplicatori ×6 generici |
+| D08 | 2026-11-26 | Ristorante pilota: 2+ locali o più marchi | Risposta 8 | Multi-tenancy reale: articoli, prezzi, fornitori e utenti separati per locale |
+| D09 | 2026-11-26 | Token economy e costo personale: da decidere in sessione | Risposta 9 | Valori 20/50/60 e 33%/36% restano **aperti**, non assunti |
+| D10 | 2026-11-26 | Migrazione Fase 1 applicata al progetto Supabase `Pennapp` | Approvazione esplicita | 8 tabelle, LEGENDA, funzioni, RLS, indici; T1/T2/T3/T12 verificati |
+| D11 | 2026-11-26 | Correggere `restaurant_settings` con `RENAME COLUMN` | Approvazione "Sì, correggi con RENAME" | Nomi canonicali ripristinati; `get_public_config()` verificato |
+
+## Conflitti risolti
+
+| Conflitto | Vecchie indicazioni | Regola canonica ora |
+|---|---|---|
+| Fonte del prezzo | Skill: "bolla più recente" · Strumento: "ultima fattura" | **Ultima fattura listino** (D03). Il DDT non tocca i prezzi. |
+| Moltiplicatori | Skill: wine ×3, beverage ×6, food ×6 · Strumento: Osteria ×3, Enoteca ×2, Glovo ×2.25, ricarichi da `LEGENDA` | **Formule della `LEGENDA`** (D07). La verifica `12,00 €/kg → 72,00 €/kg` della guida è superata: con settore A il valore vendita botéga è `12,00 × 1,75 = 21,00 €`. |
+| Numero di skill | Manifest: 14 · Guida e cartella: 15 (`wineback` manca dal manifest) | **15 skill**; `wineback` va aggiunto al manifest |
+| Pilastri | `MEMORY.md`: 9 · Master overview: 8 | **9 pilastri**; l'ottavo elenco del master overview è un riepilogo, non la lista completa |
+| Nomi del progetto | `Pennapp`, `Pennaappbac`, `elabora fatture`, prototipo e-commerce | Un solo gestionale **Pennaapp**; gli altri diventano moduli o prototipi archiviati |
+| Nomi delle colonne di `restaurant_settings` | Valori usati come nomi: `Osteria dal Penna`, `3463718917`, `nikgiarru@gmail.com`, `drivenikgiarru3@gmail.com`, `10`, `Lunedi` | Nomi canonicali `restaurant_name`, `phone`, `address`, `notification_email`, `max_covers_per_service`, `closed_days` (D11) |
+
+## Regole canoniche del modulo 1 (magazzino e prezzi)
+
+Settori e ricarichi letti dal foglio `LEGENDA` di `Archivio Articoli open - aggiornato (2).xlsx`:
+
+| Settore | Descrizione | % ricarico trasferimento | % ricarico vendita | Range codici |
+|---|---|---:|---:|---|
+| V | Vino | 5 | 50 | 0-999 |
+| A | Alimentare | 5 | 75 | 2000-2999 |
+| B | Bar | 5 | 75 | 1000-1999 |
+| C | Cespiti | 5 | 20 | 5000-5999 |
+| P | Prestazioni | 0 | 25 | 3000-3100 |
+
+Formule (da `aggiorna-prezzi.js`, funzione `ricalcolaDerivate`):
+
+```text
+Valore unitario             = costo
+valore trasferimento con IVA = costo × (1 + %trasferimento/100)
+valore vendita botéga a diretti = costo × (1 + %vendita/100)
+
+SE settore = V:
+  Prezzo Osteria        = costo × 3
+  Prezzo Glovo/Deliveroo = costo × 2,25
+  Prezzo Enoteca        = costo × 2
+  ricarico enoteca      = (enoteca - enoteca×0,75) × (1 - 0,22)
+ALTRIMENTI:
+  Osteria, Glovo, Enoteca, ricarico enoteca = non applicabili
+```
+
+Verifica numerica: Chianti a 15,50 €, settore V → Osteria 46,50 €, Enoteca 31,00 €, Glovo 34,88 €, trasferimento 16,28 €, botéga 23,25 €, ricarico enoteca 6,05 €.
+
+## Ancora da decidere in sessione
+
+- Token economy: 20/giorno · 50/mese · premio a 60 — quali valori sono canonici?
+- Costo personale target: 33% (soluzione A) o 36% (soluzione B)?
+- Arrotondamento a 2 decimali: confermato? (`calcola_prezzi` usa `round(x, 2)`)
+- Ruoli DB: `owner`/`staff` oggi; quando passare ad `admin`/`cucina`/`sala`/`bar`/`contabilità`?
+- Dove vive il repository canonico: cartella attuale o nuova `app/` con `.agents/skills` come da Fase 0?
+- Quale POS: serve nome e documentazione API per l'adapter (D04 è solo "con API").
+
+## Problemi trovati durante l'ispezione di Supabase
+
+- `restaurant_settings` aveva colonne con nomi errati: `Osteria dal Penna`, `3463718917`, `nikgiarru@gmail.com`, `drivenikgiarru3@gmail.com`, `10`, `Lunedi`. **RISOLTO il 2026-11-26 con RENAME approvato (D11)**: ora i nomi sono `restaurant_name`, `phone`, `address`, `notification_email`, `max_covers_per_service`, `closed_days`. `select public.get_public_config()` restituisce `restaurant_name: "Pennapp"`, `notification_email: "drivenikgiarru@gmail.com"`, `max_covers_per_service: 40`, `slot_minutes: 30`, `closed_days: [1]`, orari `12:00-14:30` e `19:00-22:30`.
+- 7 funzioni `security definer` eseguibili da anon e 7 da authenticated (pre-esistenti: `create_public_booking`, `get_availability`, `get_public_config`, `handle_new_user`, `is_staff`, `rls_auto_enable`, `staff_exists`). Alcune sono volute per la prenotazione pubblica; `handle_new_user`, `is_staff` e `rls_auto_enable` andrebbero limitate.
+- Protezione contro password trapelate disattivata in Auth.
+- Un FK senza indice su `bookings` e quattro policy con `auth.uid()` non wrapped in `(select ...)`: advisory pre-esistenti, non toccati.
+- Le nuove tabelle hanno RLS attivo con policy `tenant_isolato`; `prezzo_da_ultima_fattura()` non è richiamabile via RPC da anon/authenticated.
+
+## Prossimo passo
+
+Ritmo 30 minuti/giorno: importare archivio articoli e fatture PDF nel nuovo schema, poi verificare T5–T14.

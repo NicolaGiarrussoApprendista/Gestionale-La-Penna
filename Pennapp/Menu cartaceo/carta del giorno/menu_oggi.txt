@@ -1,0 +1,32 @@
+# Menu di oggi - Inserisci i piatti di questo giorno
+
+# Pagina 1 - Proposte
+PROPOSTA DEL MACELLAIO:
+Costata o Fiorentina di manzo dry aged# 8€/hg
+Costine di maiale col loro fondo e patatine fritte# 17€
+Tagliatella al ragu# 13€
+Vitello tonnato# 16€
+Suprema di pollo ripiena alla bresciana con pure e fondo bruno# 16€
+
+PROPOSTA DEL PESCATORE:
+Anni 90, Fusilli verdi panna, salmone e zeste di pomodoro# 14€
+Filetto di salmone con pure e beurre blanc# 21€
+Tartare di salmone zucchine mela e senape# 16€
+Tataki di ventresca di tonno su rucola e lamponi# 16€
+
+# Pagina 2 - Antipasti e Tortelli
+PROPOSTA VEGANA DELLO CHEF:
+Polpette di tofu su cavolo stufato e yogurt di soia piccante# 18€
+
+L’ANTIPASTO GOLOSO:
+Polpettine del Penna, Maiale e tanto amore# 5,5€
+
+I NOSTRI TORTELLI:
+Tortellini di carne fritti (come stuzzicheria)# 11€
+Tortellini di carne conditi burro e salvia (come primo piatto)# 16€
+Tortelli cipolla rossa e mascarpone conditi burro e salvia# 16€
+
+# Filosofia del giorno
+Autentici e imperfetti
+c’è un po’ di focacaccia
+in ognuno di Noi

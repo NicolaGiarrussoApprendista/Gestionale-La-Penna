@@ -1,0 +1,68 @@
+# STATO — Pennaapp gestionale
+
+Aggiornato il: 2026-11-26
+
+Questo è il file canonicale di memoria del progetto. Il vecchio template resta in `ipotesi prima Pennappback/STATO.md`; da ora si aggiorna **qui** a ogni sessione.
+
+## Oggi
+
+- **Fase / modulo**: Fase 1 completata, Fase 2 iniziata — modulo `magazzino e prezzi`
+- **Deciso**: D01-D11 in [DECISIONI.md](DECISIONI.md). Soprattutto: ultima fattura vince, formule della `LEGENDA`, multi-tenant reale, nessun POS per ora, `restaurant_settings` corretto
+- **Fatto**: quattro documenti scritti; tre migrazioni applicate al progetto Supabase `Pennapp` (`twidnymuuavqkworqcix`): 8 tabelle nuove, LEGENDA seed, funzioni `calcola_prezzi` e `prezzo_da_ultima_fattura`, RLS per tenant, indici e `search_path` esplicito; correzione di `restaurant_settings` con RENAME
+- **Risolto**: bug pre-esistente di `restaurant_settings` — colonne rinominate ai nomi attesi dall'app e `get_public_config()` verificato (`Pennapp`, `notification_email` `drivenikgiarru@gmail.com`, 40 coperti, slot 30 min, chiuso il lunedì, orari 12:00-14:30 e 19:00-22:30)
+- **Verifica numerica**: Chianti 15,50 € (settore V) → Osteria 46,50 € · Enoteca 31,00 € · Glovo 34,88 € · trasferimento 16,28 € · botéga 23,25 € · ricarico enoteca 6,05 € — **verificato su Supabase**
+- **Ispezione**: nessun nuovo advisory di sicurezza; restano 7+7 warning pre-esistenti su funzioni `security definer` e la protezione password disattivata
+
+## Prossimo passo (una riga sola)
+
+Importare l'archivio articoli e le fatture PDF nel nuovo schema e verificare i test T5–T14, con ritmo di 30 minuti/giorno.
+
+## Scaletta del giorno
+
+```text
+Obiettivo: fissare le regole del modulo magazzino e prezzi prima di scrivere l'interfaccia.
+Input: LEGENDA dell'archivio articoli, ricalcolaDerivate() di aggiorna-prezzi.js, 9 decisioni.
+Passi (max 7): 1) registro decisioni 2) risolvo conflitti 3) leggo LEGENDA 4) estraggo formule
+               5) scrivo schema multi-tenant 6) scrivo test numerici 7) aggiorno STATO.md.
+Regole: una sola fonte di verità, ultima fattura vince, tutte le colonne derivate, euro e date ISO.
+Verifica: 15,50 € → 46,50 € / 31,00 € / 34,88 €; settore A 12,00 € → 21,00 € botéga.
+Prossimo passo: importare archivio articoli e fatture PDF, verificando T5–T14 (30 min/giorno).
+```
+
+## Decisioni prese
+
+| Data | Decisione | Fase |
+|---|---|---|
+| 2026-11-26 | Uso interno → vendita dopo; `tenant_id` da subito | 0 |
+| 2026-11-26 | Primo modulo: magazzino e prezzi | 1-2 |
+| 2026-11-26 | Prezzo = ultima fattura listino (il DDT non cambia prezzi) | 2 |
+| 2026-11-26 | Vendite da POS API; adapter dopo il modulo 1 | 5 |
+| 2026-11-26 | Ritmo ibrido: sessione lunga + 30 min/giorno | 0 |
+| 2026-11-26 | Supabase `Pennapp` come unico database | 0 |
+| 2026-11-26 | Tutte le colonne derivate secondo la `LEGENDA` | 1 |
+| 2026-11-26 | Pilota: 2+ locali / marchi → multi-tenancy reale | 0 |
+| 2026-11-26 | Token e 33%/36%: da decidere in sessione | 6 |
+| 2026-11-26 | `restaurant_settings`: correzione con RENAME approvata, `get_public_config()` verificato | 0 |
+
+## Conflitti e correzioni
+
+- Token economy: 20/giorno · 50/mese · premio a 60 — mantenere i valori del sorgente finché non decidiamo.
+- Costo personale target: 33% (soluzione A) o 36% (soluzione B).
+- Arrotondamento a 2 decimali da confermare: lo schema proposto usa `round(x, 2)`.
+- Ruoli DB: oggi `owner`/`staff`; passaggio ad `admin`/`cucina`/`sala`/`bar`/`contabilità` da programmare.
+- POS: serve nome e documentazione API per l'adapter.
+- Guida operativa: la verifica `12,00 €/kg → 72,00 €/kg` è superata dalla regola `LEGENDA` (`21,00 €` botéga); va aggiornata con approvazione.
+- [✔] **Risolto**: `restaurant_settings` rinominato ai nomi canonicali con RENAME approvato (D11); `get_public_config()` verificato — vedi "Oggi".
+- Advisory pre-esistenti: 7 funzioni `security definer` eseguibili da anon e 7 da authenticated;protezione contro password trapelate disattivata. Non introdotti da questa migrazione.
+
+## Moduli completati
+
+- [ ] Fase 0 — cantiere e `.agents/skills` (documenti pronti, cartella skill non ancora creata)
+- [✔] Fase 1 — database e funzioni di calcolo (migrazione applicata, T1/T2/T3/T12 passati)
+- [ ] Fase 2 — magazzino e bolle (schema pronto; mancano import archivio, lettura PDF e interfaccia)
+- [ ] Fase 3 — motore food cost
+- [ ] Fase 4 — menù e prezzi
+- [ ] Fase 5 — ordini, produzione e scorte
+- [ ] Fase 6 — finanza, marketing e team
+- [ ] Fase 7 — vini, abbinamenti e Excel
+- [ ] Fase 8 — collaudo e rilascio

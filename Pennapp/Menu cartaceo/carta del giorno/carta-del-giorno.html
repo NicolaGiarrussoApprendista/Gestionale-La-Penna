@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Carta del Giorno - L'Osteria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background-color: #f4eede;
+    font-family: 'Cormorant Garamond', serif;
+    color: #3e2f23;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    padding: 50px 20px;
+}
+
+.page {
+    width: 210mm;
+    height: 297mm;
+    background: #fffbf5;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+    padding: 24mm;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.border-frame {
+    position: absolute;
+    top: 14mm;
+    left: 14mm;
+    right: 14mm;
+    bottom: 14mm;
+    border: 1.5px solid #b86e50;
+    pointer-events: none;
+}
+
+.border-frame::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 0.6px solid #d9b699;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 12px;
+}
+
+.restaurant-name {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: #2e221c;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 22px;
+    font-style: italic;
+    color: #a86d4b;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 1.5px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 18px auto 36px auto;
+    width: 65%;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #d9b699;
+}
+
+.divider-icon {
+    padding: 0 14px;
+    color: #b86e50;
+    font-size: 16px;
+}
+
+.content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.section {
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #b86e50;
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #e4c9b2;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+    font-size: 21px;
+    line-height: 1.45;
+}
+
+.item-name {
+    font-weight: 600;
+    color: #3e2f23;
+    flex: 1;
+    padding-right: 18px;
+}
+
+.dots {
+    flex: 1;
+    border-bottom: 1px dotted #cbb8a3;
+    margin: 0 12px 6px 12px;
+}
+
+.item-price {
+    font-weight: 700;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #2e221c;
+    white-space: nowrap;
+}
+
+.bevande {
+    text-align: center;
+    font-style: italic;
+    color: #a86d4b;
+    line-height: 1.7;
+    padding: 24px;
+    border-top: 1px dashed #e4c9b2;
+    margin-top: 12px;
+    font-size: 20px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+    color: #9c846a;
+    margin-bottom: 10px;
+    border-top: 1px solid #ead6c1;
+    padding-top: 18px;
+}
+
+@media print {
+    @page { size: A4; margin: 0; }
+    body {
+        background: none;
+        display: block;
+        padding: 0;
+        gap: 0;
+    }
+    .page {
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+        break-after: page;
+    }
+    .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+    <div class="border-frame"></div>
+    <div class="header">
+        <div class="restaurant-name">L'OSTERIA</div>
+        <div class="subtitle">Oggi abbiamo…</div>
+        <div class="divider">
+            <span class="divider-icon">◆ ❦ ◆</span>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="section">
+            <div class="section-title">PRIMI</div>
+            <div class="menu-item">
+                <span class="item-name">Lasagne oppure pasta al ragù</span>
+                <span class="dots"></span>
+                <span class="item-price">—</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">Pasta panna e salmone</span>
+                <span class="dots"></span>
+                <span class="item-price">—</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">Pasta pomodoro e basilico</span>
+                <span class="dots"></span>
+                <span class="item-price">—</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">SECONDI</div>
+            <div class="menu-item">
+                <span class="item-name">Cotoletta di pollo con patatine fritte</span>
+                <span class="dots"></span>
+                <span class="item-price">—</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">Ventresca di tonno arrosto con insalata</span>
+                <span class="dots"></span>
+                <span class="item-price">—</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">Polpette al salmone con purè e salsa</span>
+                <span class="dots"></span>
+                <span class="item-price">—</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">Parmigiana di melanzane vegana</span>
+                <span class="dots"></span>
+                <span class="item-price">—</span>
+            </div>
+        </div>
+
+        <div class="bevande">Acqua e caffè</div>
+    </div>
+
+    <div class="footer">
+        Autentici e imperfetti • Carta del Giorno
+    </div>
+</div>
+
+</body>
+</html>

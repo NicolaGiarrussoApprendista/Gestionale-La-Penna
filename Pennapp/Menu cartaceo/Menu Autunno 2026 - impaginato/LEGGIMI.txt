@@ -1,0 +1,70 @@
+OSTERIA DAL PENNA — MENÙ D'AUTUNNO 2026
+======================================
+
+File in questa cartella
+-----------------------
+Menu Autunno 2026 - Osteria dal Penna.pdf   PDF pronto stampa, 2 facciate A4
+    Facciata I  (fronte)  Pizze rosse / gialle / bianche, Focaccia casera, Crostoni, Dolci
+    Facciata II (retro)   Antipasti, Primi, Secondi, Formaggi, Contorni
+anteprima-I.png / anteprima-II.png          Anteprime a video delle due facciate
+menu.html                                   Sorgente impaginato (modificabile)
+logo-src/logo.png                           Logo Osteria dal Penna (ritagliato dal .docx,
+                                            sfondo trasparente, inchiostro unico)
+fonts2.css + fonts2/                        Font usati: Cormorant Garamond, EB Garamond
+
+LISTA VINI ROSSI (secondo stampato)
+-----------------------------------
+Lista Vini Rossi - Osteria dal Penna.pdf   PDF pronto stampa, 2 facciate A4
+    Facciata I   Lista Vini Rossi (51 vini in 12 regioni)
+    Facciata II  "Frasi per fare sorridere"
+    Colonne facciata I: regione, vino, gradazione, cl, casa, bicchiere, bottiglia
+    (la colonna "Asporto" è stata tolta su richiesta)
+lista-vini.html                            Sorgente impaginato (modificabile)
+build-listavini.py                         Genera lista-vini.html dai dati in .src/wines.json
+render-listavini.py                         Genera il PDF A4 (Chrome headless + normalizzazione A4)
+verify-listavini.py                        Controlli automatici su testi, centratura, cornice, font
+.src/wines.json                            Dati dei vini trascritti dal .docx originale
+
+Testi identici al file Word fornito, compreso il refuso "trasorma"
+(andrebbe "trasforma"): è stato lasciato volutamente per fedeltà al testo.
+Grafica coordinata al Menu Autunno 2026: carta avorio, doppia cornice oro
+centrata al decimo di millimetro, logo affiancato da una bottiglia coricata
+che versa nel bicchiere (vettoriale, specchiata sui due lati del logo),
+Cormorant Garamond + EB Garamond. La cornice è disegnata nello script di resa
+a coordinate esatte, non via CSS, per evitare gli scarti di arrotondamento.
+
+Stampa
+------
+Formato A4, scala 100% (nessun adattamento), fronte-retro sul lato corto.
+Consigliata carta avorio/crema 120-160 g. I colori di fondo sono già nel PDF:
+attivare "stampa sfondi e immagini" se si stampa da Acrobat.
+
+Contenuti
+---------
+Testi, prezzi e numeri di allergene sono stati ripresi parola per parola dai due
+PDF originali (cucina e pizzeria) e verificati voce per voce:
+  - 30 voci nella facciata pizze/focacce/crostoni
+  - 26 voci nella facciata cucina
+  - legenda dei 15 allergeni (compreso 15 Nichel) su entrambe le facciate
+  - note per * (prodotti congelati) e # (chiedere al personale)
+
+Canva
+-----
+PDF caricato in Canva (Caricamenti) con id file oAHZ6FS4CS8.
+Aprire il file dalla libreria e usare "Usa nel design" per inserirlo in un
+design A4, oppure convertirlo in design modificabile (il testo potrebbe
+reimpaginarsi: il PDF è la versione impaginata a mano, quella fedele).
+
+Il logo dell'Osteria è ripreso dal file .docx fornito: è stato ritagliato
+dallo sfondo, reso trasparente e ricolorato in un unico inchiostro scuro,
+poi inserito nell'intestazione di entrambe le facciate (28 mm di larghezza).
+
+Ai lati del logo, su entrambe le facciate, sono stati disegnati due ornamenti
+vettoriali: un calice di vino a sinistra (6,8 x 18 mm) e una bottiglia a destra
+(5,9 x 22 mm), allineati alla base del marchio. Sono disegni originali creati
+per questo menu e ripresi dal logo ufficiale dell'Osteria: silhouette piene nel
+rosso rubino del marchio (#B41C4B), accenti rosa (#E4829D) e tagli nel colore
+della carta, per legarli al marchio invece che al filetto oro.
+
+Caricamenti precedenti, da considerare superati: oAHZ6Bw_b-E, oAHZ5yK_KuY,
+oAHZ56WAxYU, oAHZ50mCr0o, oAHZ591LXos, oAHZ5wy3QrM.

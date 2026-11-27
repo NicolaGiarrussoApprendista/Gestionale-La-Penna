@@ -1,0 +1,353 @@
+import React, { useState, useEffect } from 'react';
+import { Navbar } from './components/Navbar';
+import { ShopView } from './components/ShopView';
+import { TastingBoxesView } from './components/TastingBoxesView';
+import { SommelierGuide } from './components/SommelierGuide';
+import { ProducersView } from './components/ProducersView';
+import { WishlistView } from './components/WishlistView';
+import { ProductDetailModal } from './components/ProductDetailModal';
+import { CartDrawer } from './components/CartDrawer';
+import { CheckoutModal } from './components/CheckoutModal';
+import { MobileBottomNav } from './components/MobileBottomNav';
+import { Footer } from './components/Footer';
+import { Product, CartItem, TastingBox } from './types/gastronomy';
+import { PRODUCTS } from './data/products';
+import { Smartphone, Monitor, Wifi, Battery, Sparkles } from 'lucide-react';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<'shop' | 'boxes' | 'sommelier' | 'producers' | 'wishlist'>('shop');
+  
+  // Cart state
+  const [cart, setCart] = useState<CartItem[]>([
+    // Seed initial cart item for rich immediate preview
+    {
+      product: PRODUCTS[0], // Barolo Cannubi Riserva
+      selectedFormatIndex: 0,
+      quantity: 1,
+    },
+    {
+      product: PRODUCTS[1], // Parmigiano Vacche Rosse 36M
+      selectedFormatIndex: 0,
+      quantity: 1,
+    }
+  ]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // Wishlist state (stored product IDs)
+  const [wishlistIds, setWishlistIds] = useState<string[]>([PRODUCTS[2].id]); // Culatello di Zibello
+
+  // Selected product modal state
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+  // Search query
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Checkout modal state
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [checkoutDetails, setCheckoutDetails] = useState({
+    isGiftWrap: false,
+    giftMessage: '',
+    appliedDiscount: 0,
+    discountCode: '',
+  });
+
+  // Mobile Frame Device view mode (toggleable for desktop preview)
+  const [isMobileFrameMode, setIsMobileFrameMode] = useState(false);
+
+  // Quick toast notification state
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage(null);
+    }, 2500);
+  };
+
+  // Add product to cart handler
+  const handleAddToCart = (product: Product, formatIndex: number = 0, quantity: number = 1) => {
+    setCart((prev) => {
+      const existingIdx = prev.findIndex(
+        (item) => item.product.id === product.id && item.selectedFormatIndex === formatIndex
+      );
+
+      if (existingIdx > -1) {
+        const next = [...prev];
+        next[existingIdx].quantity += quantity;
+        return next;
+      } else {
+        return [...prev, { product, selectedFormatIndex: formatIndex, quantity }];
+      }
+    });
+
+    const format = product.formats[formatIndex] || product.formats[0];
+    showToast(`✓ Aggiunto al carrello: ${product.name} (${format.label})`);
+  };
+
+  // Add curated box to cart
+  const handleAddBoxToCart = (box: TastingBox) => {
+    // Treat box as a special custom product in cart
+    const boxProduct: Product = {
+      id: box.id,
+      name: box.title,
+      category: 'pasta_dispensa',
+      categoryLabel: 'Percorsi Degustazione',
+      producer: 'PennApp Selezione Gastronomica',
+      region: box.theme,
+      price: box.price,
+      originalPrice: box.originalPrice,
+      unit: 'Cofanetto Completo',
+      formats: [{ label: 'Scrigno Degustazione Completo', price: box.price, weightOrVolume: 'Confezione Regalo' }],
+      certifications: ['DOP', 'DOCG'],
+      rating: 4.98,
+      reviewCount: 38,
+      imageUrl: box.imageUrl,
+      description: box.description,
+      vintageOrAging: 'Edizione Limitata d’Autore',
+      tastingNotes: {
+        visiva: 'Cofanetto rifinito a mano con sigillo in ceralacca.',
+        olfattiva: 'Armonia di profumi della tradizione italiana.',
+        gustativa: 'Degustazione guidata con libretto del sommelier.',
+      },
+      pairings: box.itemsIncluded,
+      inStock: true,
+      stockCount: 10,
+    };
+
+    handleAddToCart(boxProduct, 0, 1);
+  };
+
+  // Update cart item quantity
+  const handleUpdateQuantity = (index: number, newQty: number) => {
+    if (newQty <= 0) {
+      handleRemoveCartItem(index);
+      return;
+    }
+    setCart((prev) => {
+      const next = [...prev];
+      next[index].quantity = newQty;
+      return next;
+    });
+  };
+
+  // Remove cart item
+  const handleRemoveCartItem = (index: number) => {
+    setCart((prev) => prev.filter((_, i) => i !== index));
+    showToast('Articolo rimosso dal carrello');
+  };
+
+  // Toggle wishlist item
+  const handleToggleWishlist = (product: Product) => {
+    setWishlistIds((prev) => {
+      if (prev.includes(product.id)) {
+        showToast(`Rimosso dai preferiti: ${product.name}`);
+        return prev.filter((id) => id !== product.id);
+      } else {
+        showToast(`Aggiunto ai preferiti: ${product.name}`);
+        return [...prev, product.id];
+      }
+    });
+  };
+
+  // Proceed from cart to checkout
+  const handleProceedToCheckout = (details: {
+    isGiftWrap: boolean;
+    giftMessage: string;
+    appliedDiscount: number;
+    discountCode: string;
+  }) => {
+    setCheckoutDetails(details);
+    setIsCartOpen(false);
+    setIsCheckoutOpen(true);
+  };
+
+  // Order success clear
+  const handleOrderSuccess = () => {
+    setCart([]);
+  };
+
+  const wishlistProducts = PRODUCTS.filter((p) => wishlistIds.includes(p.id));
+
+  // Main content depending on activeTab
+  const renderMainContent = () => {
+    switch (activeTab) {
+      case 'shop':
+        return (
+          <ShopView
+            onSelectProduct={(p) => setSelectedProduct(p)}
+            onAddToCart={handleAddToCart}
+            wishlistIds={wishlistIds}
+            onToggleWishlist={handleToggleWishlist}
+            searchQuery={searchQuery}
+            onExploreBoxes={() => setActiveTab('boxes')}
+            onOpenSommelier={() => setActiveTab('sommelier')}
+          />
+        );
+      case 'boxes':
+        return (
+          <TastingBoxesView
+            onAddBoxToCart={handleAddBoxToCart}
+          />
+        );
+      case 'sommelier':
+        return (
+          <SommelierGuide
+            onAddToCart={handleAddToCart}
+            onSelectProduct={(p) => setSelectedProduct(p)}
+          />
+        );
+      case 'producers':
+        return (
+          <ProducersView
+            onSelectProduct={(p) => setSelectedProduct(p)}
+          />
+        );
+      case 'wishlist':
+        return (
+          <WishlistView
+            wishlistProducts={wishlistProducts}
+            onSelectProduct={(p) => setSelectedProduct(p)}
+            onAddToCart={handleAddToCart}
+            onToggleWishlist={handleToggleWishlist}
+            onContinueShopping={() => setActiveTab('shop')}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
+  // Inner application container
+  const appContent = (
+    <div className="min-h-screen flex flex-col bg-[#FFF8F5] text-[#1A1512] font-sans pb-16 lg:pb-0">
+      
+      {/* Navbar Header */}
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        cart={cart}
+        setIsCartOpen={setIsCartOpen}
+        wishlistCount={wishlistIds.length}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        isMobileFrameMode={isMobileFrameMode}
+        setIsMobileFrameMode={setIsMobileFrameMode}
+      />
+
+      {/* Main Screen Content */}
+      <main className="flex-1">
+        {renderMainContent()}
+      </main>
+
+      {/* Footer (Full site footer) */}
+      <Footer />
+
+      {/* Mobile Bottom Navigation Bar (Active on mobile/small screens or when mobile frame active) */}
+      <div className={isMobileFrameMode ? 'block' : 'lg:hidden'}>
+        <MobileBottomNav
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          cart={cart}
+          setIsCartOpen={setIsCartOpen}
+          wishlistCount={wishlistIds.length}
+        />
+      </div>
+
+      {/* Product Detail Modal */}
+      <ProductDetailModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onAddToCart={handleAddToCart}
+        isWishlisted={selectedProduct ? wishlistIds.includes(selectedProduct.id) : false}
+        onToggleWishlist={handleToggleWishlist}
+      />
+
+      {/* Cart Drawer */}
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        cart={cart}
+        onUpdateQuantity={handleUpdateQuantity}
+        onRemoveItem={handleRemoveCartItem}
+        onProceedToCheckout={handleProceedToCheckout}
+      />
+
+      {/* Checkout Modal */}
+      <CheckoutModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        cart={cart}
+        cartDetails={checkoutDetails}
+        onOrderSuccess={handleOrderSuccess}
+      />
+
+      {/* Toast Notification Alert */}
+      {toastMessage && (
+        <div className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-60 bg-[#1A1512] text-[#F8F5F0] text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xl border border-[#5C1D24] animate-in fade-in slide-in-from-bottom-3 duration-200 flex items-center gap-2">
+          <Sparkles className="w-3.5 h-3.5 text-[#C68B59]" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+    </div>
+  );
+
+  // If Mobile Frame preview mode is toggled on a larger screen, wrap inside a sleek iPhone 16 Pro mockup frame
+  if (isMobileFrameMode) {
+    return (
+      <div className="min-h-screen bg-[#2D2422] py-8 px-4 flex flex-col items-center justify-center transition-colors">
+        
+        {/* Device Mode Switcher Floating Bar */}
+        <div className="mb-6 bg-[#1A1512]/90 backdrop-blur-md border border-[#5C1D24]/50 rounded-full px-5 py-2 flex items-center gap-4 text-xs text-white shadow-xl">
+          <span className="text-[#C68B59] font-serif font-bold">PennApp Gastronomy</span>
+          <span className="text-white/40">|</span>
+          <button
+            onClick={() => setIsMobileFrameMode(false)}
+            className="flex items-center gap-1.5 text-white/80 hover:text-white transition-colors"
+          >
+            <Monitor className="w-3.5 h-3.5" />
+            <span>Passa a Vista Desktop Completa</span>
+          </button>
+        </div>
+
+        {/* iPhone 16 Pro Device Mockup Frame */}
+        <div className="relative w-full max-w-[410px] h-[870px] bg-[#1A1512] rounded-[52px] p-3 shadow-2xl border-[10px] border-[#382F2C] ring-1 ring-white/10 flex flex-col overflow-hidden">
+          
+          {/* Top Speaker / Dynamic Island & Status Bar */}
+          <div className="w-full pt-2 pb-1 px-6 flex items-center justify-between text-white text-[12px] font-semibold select-none z-30 shrink-0 bg-[#FFF8F5] border-b border-[#E2D9CD]/40">
+            <span className="text-[#1A1512]">15:42</span>
+            
+            {/* Dynamic Island pill */}
+            <div className="w-24 h-5 bg-[#000000] rounded-full flex items-center justify-end px-2">
+              <span className="w-2 h-2 rounded-full bg-[#5C1D24]" />
+            </div>
+
+            <div className="flex items-center gap-1.5 text-[#1A1512]">
+              <Wifi className="w-3.5 h-3.5" />
+              <Battery className="w-4 h-4" />
+            </div>
+          </div>
+
+          {/* Screen Content Container with smooth scroll */}
+          <div className="w-full flex-1 overflow-y-auto rounded-[38px] relative bg-[#FFF8F5]">
+            {appContent}
+          </div>
+
+          {/* Bottom Home Indicator Bar */}
+          <div className="w-full py-1.5 bg-[#FFF8F5] flex justify-center shrink-0">
+            <div className="w-32 h-1 bg-[#1A1512]/40 rounded-full" />
+          </div>
+
+        </div>
+
+        <p className="mt-4 text-xs text-[#E2D9CD]/60 text-center">
+          Anteprima Mobile-First interattiva: sfoglia il catalogo, testa gli abbinamenti del Sommelier e la cassa con catena del freddo.
+        </p>
+
+      </div>
+    );
+  }
+
+  // Standard responsive web app mode
+  return appContent;
+}

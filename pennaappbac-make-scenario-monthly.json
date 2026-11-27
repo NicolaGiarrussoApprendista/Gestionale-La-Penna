@@ -1,0 +1,133 @@
+{
+  "name": "Pennaappbac Monthly Financial & Strategic Scenario",
+  "description": "Make.com (Integromat) scenario for monthly finance review, budget variance, token economy rewards, and strategic planning",
+  "version": 1,
+  "trigger": {
+    "type": "schedule",
+    "cron": "0 9 1 * *",
+    "timezone": "Europe/Rome"
+  },
+  "modules": [
+    {
+      "id": 1,
+      "name": "Cron Trigger 1st of Month 09:00",
+      "type": "make/schedule",
+      "parameters": {
+        "cron": "0 9 1 * *",
+        "timezone": "Europe/Rome"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Supabase - Aggregate Daily Sales to Monthly",
+      "type": "supabase/execute-sql",
+      "parameters": {
+        "sql": "SELECT date_trunc('month', sale_date) as month, sum(net_revenue) as total_revenue, sum(food_cost) as total_food_cost, sum(labor_cost) as total_labor_cost, count(distinct sale_date) as days_open FROM daily_sales WHERE sale_date >= date_trunc('month', CURRENT_DATE) - interval '1 month' AND sale_date < date_trunc('month', CURRENT_DATE) GROUP BY 1"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Supabase - Monthly Budget vs Actual",
+      "type": "supabase/execute-sql",
+      "parameters": {
+        "sql": "SELECT b.category, b.budgeted_amount, coalesce(a.actual_amount, 0) as actual_amount, (coalesce(a.actual_amount, 0) - b.budgeted_amount) / b.budgeted_amount * 100 as variance_pct FROM monthly_budget b LEFT JOIN (SELECT category, sum(amount) as actual_amount FROM monthly_actuals WHERE month = date_trunc('month', CURRENT_DATE) - interval '1 month' GROUP BY 1) a ON b.category = a.category WHERE b.month = date_trunc('month', CURRENT_DATE) - interval '1 month'"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Supabase - Monthly Token Economy Settlement",
+      "type": "supabase/execute-sql",
+      "parameters": {
+        "sql": "SELECT e.id, e.name, sum(te.tokens_earned) as total_tokens_month FROM employees e LEFT JOIN token_economy te ON e.id = te.employee_id AND te.month = date_trunc('month', CURRENT_DATE) - interval '1 month' WHERE e.is_active = true GROUP BY e.id, e.name ORDER BY total_tokens_month DESC"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Router - Process Token Rewards",
+      "type": "make/router",
+      "routes": [
+        {
+          "condition": "{{4.body | map('total_tokens_month') | any(v => v >= 40)}}",
+          "target_module_id": 6
+        },
+        {
+          "condition": "true",
+          "target_module_id": 8
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "HTTP - Generate Monthly Rewards & Bonuses",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/token-economy/process-rewards",
+        "method": "POST",
+        "body": {
+          "month": "{{now | subMonths(1) | formatDate('YYYY-MM')}}",
+          "token_data": "{{4.body}}",
+          "reward_rules": {
+            "threshold_40": { "reward_type": "voucher", "value": 20 },
+            "threshold_50": { "reward_type": "extra_ferie_day", "value": 1 },
+            "threshold_60": { "reward_type": "team_dinner", "value": 1 }
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Email - Send Reward Notifications to Employees",
+      "type": "email/send-email",
+      "parameters": {
+        "to": "{{6.body.reward_notifications | map('email') | join(', ')}}",
+        "subject": "Pennaapp - Premi Token Economy {{now | subMonths(1) | formatDate('MMMM YYYY')}}",
+        "html_body": "<h3>Complimenti! Hai raggiunto una soglia premi questo mese.</h3><p>{{6.body.personal_message}}</p>"
+      }
+    },
+    {
+      "id": 8,
+      "name": "HTTP - Generate Monthly Financial Report PDF",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/finance/generate-monthly-report",
+        "method": "POST",
+        "body": {
+          "month": "{{now | subMonths(1) | formatDate('YYYY-MM')}}",
+          "sales_data": "{{2.body}}",
+          "budget_variance": "{{3.body}}",
+          "token_settlement": "{{4.body}}"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Email - Send Monthly Report to Ownership",
+      "type": "email/send-email",
+      "parameters": {
+        "to": ["titolare@pennaapp.com", "commercialista@pennaapp.com"],
+        "subject": "Pennaapp - Report Finanziario Mensile {{now | subMonths(1) | formatDate('MMMM YYYY')}}",
+        "html_body": "<h3>Report Finanziario Mensile</h3><p>Allegato trovi il report completo con P&L, analisi budget vs effettivo, marginalità per categoria, e settlement token economy.</p>",
+        "attachments": [
+          { "filename": "Report_Finanziario_{{now | subMonths(1) | formatDate('YYYY-MM')}}.pdf", "url": "{{8.body.report_pdf_url}}" }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "HTTP - Create Next Month Budget Draft",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/finance/create-next-month-budget",
+        "method": "POST",
+        "body": {
+          "base_month": "{{now | formatDate('YYYY-MM')}}",
+          "adjustment_factors": {
+            "revenue_growth_target": 0.05,
+            "food_cost_target_pct": 0.28,
+            "labor_cost_target_pct": 0.33
+          }
+        }
+      }
+    }
+  ]
+}

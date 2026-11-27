@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Osteria dal Penna — Menù d'Autunno 2026</title>
+<link rel="stylesheet" href="fonts2.css">
+<style>
+  :root{
+    --paper:#FBF7EC;
+    --ink:#241F1B;
+    --muted:#6B6055;
+    --gold:#A98A54;
+    --wine:#6B2230;
+    --hair:rgba(60,50,40,.38);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#e8e2d6}
+  body{font-family:'EB Garamond',Georgia,serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+
+  .page{
+    position:relative;
+    width:210mm;height:296.4mm;
+    background:var(--paper);
+    overflow:hidden;
+  }
+  @media screen{ .page + .page{margin-top:10mm} }
+  .head{
+    position:absolute;top:11.4mm;left:17mm;right:17mm;
+  }
+
+  /* doppio filetto */
+  .page::before{
+    content:"";position:absolute;inset:7mm;
+    border:0.7pt solid rgba(169,138,84,.75);
+    pointer-events:none;
+  }
+  .page::after{
+    content:"";position:absolute;inset:8.6mm;
+    border:0.35pt solid rgba(169,138,84,.45);
+    pointer-events:none;
+  }
+
+  /* ---------- testata ---------- */
+  .masthead{text-align:center;margin:0 0 3.08mm}
+  .brand-lockup{position:relative;line-height:0}
+  .brand-lockup .brand-logo{
+    display:block;width:28mm;height:auto;margin:0 auto;
+    position:relative;z-index:1;
+  }
+  /* bicchiere e bottiglia: silhouette piene nel rosso del marchio */
+  .orn{
+    position:absolute;bottom:0;display:block;
+  }
+  .orn.glass{left:calc(50% - 24.83mm);width:6.83mm;height:18mm}
+  .orn.bottle{right:calc(50% - 23.85mm);width:5.85mm;height:22mm}
+  .brand-rule{
+    width:37.4mm;height:0;margin:3.2mm auto 0;
+    border-top:0.6pt solid var(--gold);
+    position:relative;
+  }
+  .brand-rule::after{
+    content:"";position:absolute;left:50%;top:-1.4pt;
+    width:2.86mm;height:2.86mm;margin-left:-1.43mm;
+    border:0.5pt solid var(--gold);background:var(--paper);
+    transform:rotate(45deg);
+  }
+  .season{
+    font:italic 400 9.24pt/1 'Cormorant Garamond',serif;
+    letter-spacing:.16em;color:var(--muted);
+    margin:3.2mm 0 0;
+  }
+
+  h1.facciata{
+    font:500 24.2pt/1 'Cormorant Garamond',serif;
+    letter-spacing:.07em;text-align:center;
+    color:var(--wine);
+    margin:2.8mm 0 1.6mm;text-transform:uppercase;
+  }
+  .facciata-sub{
+    font:italic 400 7.5pt/1.25 'EB Garamond',serif;
+    color:var(--muted);text-align:center;
+    margin:0 auto 2.4mm;max-width:176mm;
+  }
+  .facciata-sub b{font-style:normal;font-weight:500;color:var(--ink)}
+
+  /* ---------- corpo a due colonne ---------- */
+  .content{
+    position:absolute;
+    top:65.5mm;left:17mm;right:17mm;bottom:37mm;
+    columns:2;
+    column-gap:10mm;
+    column-rule:0.35pt solid rgba(169,138,84,.38);
+    column-fill:balance;
+  }
+
+  .group{break-inside:avoid;margin:0 0 3.19mm}
+  .group:last-child{margin-bottom:0}
+
+  h2{
+    font:500 9.02pt/1 'EB Garamond',serif;
+    letter-spacing:.26em;text-transform:uppercase;
+    color:var(--wine);
+    display:flex;align-items:center;gap:2.86mm;
+    margin:0 0 2.09mm;text-indent:.26em;
+  }
+  h2::before,h2::after{
+    content:"";flex:1 1 auto;height:0;
+    border-top:0.45pt solid rgba(169,138,84,.75);
+  }
+
+  .dish{break-inside:avoid;margin:0 0 1.71mm}
+  .row{display:flex;align-items:baseline;gap:1.2mm}
+  .name{
+    font:600 10.56pt/1.14 'Cormorant Garamond',serif;
+    letter-spacing:.005em;
+  }
+  .all{
+    font:500 6.16pt/1 'EB Garamond',serif;
+    color:var(--gold);letter-spacing:.05em;
+    white-space:nowrap;
+    position:relative;top:-1.76pt;
+  }
+  .dots{
+    flex:1 1 auto;min-width:3mm;
+    border-bottom:0.4pt dotted var(--hair);
+    position:relative;top:-0.8pt;
+  }
+  .price{
+    font:500 9.9pt/1 'Cormorant Garamond',serif;
+    white-space:nowrap;font-variant-numeric:oldstyle-nums;
+  }
+  .desc{
+    font:italic 400 7.81pt/1.28 'EB Garamond',serif;
+    color:var(--muted);
+    margin:0.44mm 0 0;
+    padding-right:1.5mm;
+  }
+
+  /* ---------- note ---------- */
+  .foot{
+    position:absolute;
+    left:17mm;right:17mm;bottom:15.5mm;
+    margin:0;padding-top:1.65mm;
+    border-top:0.45pt solid rgba(169,138,84,.55);
+    font:400 6.49pt/1.34 'EB Garamond',serif;
+    color:var(--muted);
+  }
+  .foot .marks{text-align:center;margin:0 0 1.54mm}
+  .legend{
+    columns:5;column-gap:3mm;
+    font:400 5.78pt/1.26 'EB Garamond',serif;
+  }
+  .legend span{display:block;break-inside:avoid}
+  .legend b{font-weight:600;color:var(--ink)}
+
+  .page-no{
+    position:absolute;bottom:8.8mm;left:0;right:0;
+    text-align:center;
+    font:400 6.6pt/1 'EB Garamond',serif;
+    letter-spacing:.3em;color:rgba(107,96,85,.65);
+  }
+
+  @media print{
+    html,body{background:var(--paper)}
+    .page{margin:0 !important;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto;page-break-after:auto}
+  }
+  @page{size:A4;margin:0}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="p2">
+  #cucina .dish{margin-bottom:4.4mm}
+  #cucina .group{margin-bottom:7.6mm}
+</style>
+
+</head>
+<body>
+
+<!-- ================= FACCIATA I — PIZZE, FOCACCE E CROSTONI ================= -->
+<section class="page" id="pizza">
+  <div class="head">
+  <header class="masthead">
+    <div class="brand-lockup">
+      <svg class="orn glass" viewBox="3.5 3.5 33 87" aria-hidden="true">
+        <path fill="#B41C4B" d="M5 7.2Q5 4.6 7.6 4.6H32.4Q35 4.6 35 7.2C35 26 29.4 45 20 45C10.6 45 5 26 5 7.2Z"/>
+        <path fill="#E4829D" d="M8.2 22.8C9.6 25.7 14 27.7 20 27.7C26 27.7 30.4 25.7 31.8 22.8C31.4 33.4 26.6 42.4 20 42.4C13.4 42.4 8.6 33.4 8.2 22.8Z"/>
+        <rect fill="#B41C4B" x="18.6" y="43" width="2.8" height="36"/>
+        <ellipse fill="#B41C4B" cx="20" cy="84" rx="11.5" ry="5.5"/>
+      </svg>
+      <img class="brand-logo" src="logo-src/logo.png" alt="Osteria dal Penna">
+      <svg class="orn bottle" viewBox="7.5 3 25 94" aria-hidden="true">
+        <path fill="#B41C4B" d="M15.4 3.5H24.6V13.2C24.6 17.4 25 20.6 26.4 23.8C28.8 29 32 33.6 32 41.2V92.4C32 95 30.4 96.6 27.8 96.6H12.2C9.6 96.6 8 95 8 92.4V41.2C8 33.6 11.2 29 13.6 23.8C15 20.6 15.4 17.4 15.4 13.2Z"/>
+        <rect fill="#E4829D" x="15.6" y="3.6" width="8.8" height="9"/>
+        <rect fill="#FBF7EC" x="15.6" y="12.9" width="8.8" height="1.2"/>
+        <rect fill="#FBF7EC" x="10.8" y="55" width="18.4" height="20" rx="1.2"/>
+        <rect fill="#E4829D" x="13.2" y="59.6" width="13.6" height="1.4"/>
+        <rect fill="#E4829D" x="13.2" y="63.6" width="13.6" height="1.4"/>
+        <rect fill="#E4829D" x="13.2" y="67.6" width="8.4" height="1.4"/>
+      </svg>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="season">Menù d’Autunno 2026</div>
+  </header>
+
+  <h1 class="facciata">Pizze, Focacce e Crostoni</h1>
+  <p class="facciata-sub"><b>Vegane e pizze senza lattosio</b> — scegli la tua pizza con la mozzarella senza lattosio oppure con la nostra “mozzarella” di anacardi <span class="all">#</span> · <b>€ 1,50</b></p>
+  </div>
+
+  <div class="content">
+
+    <section class="group">
+      <h2>Pizze rosse</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">Margherita</span><span class="all">1·3·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 7,50</span></div>
+        <p class="desc">Pomodoro in salsa, mozzarella e origano essiccato</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Calzone Capricciosa</span><span class="all">1·3·5·6·7·8·10·11·12·13·15</span><span class="dots"></span><span class="price">€ 12,50</span></div>
+        <p class="desc">Pomodoro in salsa, mozzarella, spalla cotta, carciofi e funghi</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Capitan Paf</span><span class="all">1·3·5·6·7·8·10·11·12·13·15</span><span class="dots"></span><span class="price">€ 17,50</span></div>
+        <p class="desc">Impasto nero, pomodoro in salsa, mozzarella e carpaccio di Black Angus</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Tonno e cipolle</span><span class="all">1·3·4·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 11,50</span></div>
+        <p class="desc">Pomodoro in salsa, mozzarella, cipolla dorata, tonno sott’olio, olio EVO e origano</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Bufalina</span><span class="all">1·3·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 13,50</span></div>
+        <p class="desc">Pomodoro in salsa, mozzarella, bufala, pomodorini Datterini, basilico e olio EVO</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Montagnola di una volta</span><span class="all">1·3·5·6·7·8·10·11·12·13·15</span><span class="dots"></span><span class="price">€ 14,00</span></div>
+        <p class="desc">Pomodoro in salsa, mozzarella, salsiccia, gorgo e funghi champignon</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Forza e Coraggio</span><span class="all">1·3·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 12,00</span></div>
+        <p class="desc">Pomodoro in salsa, mozzarella, gorgo e salame piccante</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Blody pizza</span><span class="all">1·3·5·6·7·8·10·11·12·13·15</span><span class="dots"></span><span class="price">€ 15,00</span></div>
+        <p class="desc">Pomodoro in salsa, mozzarella, nduja, cipolla rossa, carciofi e gorgo al cucchiaio</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Maialona</span><span class="all">1·3·5·6·7·8·10·11·12·13·15</span><span class="dots"></span><span class="price">€ 14,50</span></div>
+        <p class="desc">Pomodoro in salsa, mozzarella, wusterl, spalla cotta, salame piccante e salsiccia</p>
+      </article>
+    </section>
+
+    <section class="group">
+      <h2>Pizze gialle</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">Turbo solita</span><span class="all">*1·3·5·6·8·10·11·12·13</span><span class="dots"></span><span class="price">€ 16,00</span></div>
+        <p class="desc">Impasto nero, crema di zucca, mozzarella, porcini, grana in cottura, speck e porro fritto</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">La pecorina</span><span class="all">*1·2·3·4·5·6·7·8·10·11·15</span><span class="dots"></span><span class="price">€ 19,00</span></div>
+        <p class="desc">Crema di zucca, mozzarella, Pecorino Fortescuro Toscano, Pecorino L’Isolano Sardo, lardo e patate al forno</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Piedi a terra</span><span class="all">*1·3·4·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 19,50</span></div>
+        <p class="desc">Impasto nero, crema di zucca, mozzarella, radicchio, salsiccia e gorgo al cucchiaio</p>
+      </article>
+    </section>
+
+    <section class="group">
+      <h2>Pizze bianche</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">Coccole d’Autunno</span><span class="all">1·3·5·6·7·8·10·11·12·13·15</span><span class="dots"></span><span class="price">€ 16,00</span></div>
+        <p class="desc">Impasto nero, mozzarella, gorgonzola, noci e miele</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Come piace al Mauro</span><span class="all">1·3·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 15,00</span></div>
+        <p class="desc">Impasto nero, mozzarella, cipolla rossa, salame piccante, chiodini e ricotta di mandorle</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Lara vs Devid</span><span class="all">1·3·4·5·6·7·8·10·11</span><span class="dots"></span><span class="price">€ 16,00</span></div>
+        <p class="desc">Mozzarella, tonno sott’olio, cipolla di Tropea, zucchine grigliate e scaglie di grana</p>
+      </article>
+    </section>
+
+    <section class="group">
+      <h2>Focaccia casera</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">La focaccia Sgambata</span><span class="all">1·3·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 14,00</span></div>
+        <p class="desc">Pasta pizza, bufala, Sgambato del Berlinghetto, pomodorini Datterini, olio EVO e origano essiccato</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">La focaccia Cucchiaio</span><span class="all">1·3·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 11,50</span></div>
+        <p class="desc">Pasta pizza, gorgo al cucchiaio, mortadella del Berlinghetto e origano essiccato</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">La focaccia Spyci gourmet</span><span class="all">*1·3·4·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 19,00</span></div>
+        <p class="desc">Impasto nero, salmone marinato, rucola e yogurt di soia piccante</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">La focaccia Black in Veg</span><span class="all">1·3·5·6·8·10·11·12·13·15</span><span class="dots"></span><span class="price">€ 15,00</span></div>
+        <p class="desc">Impasto nero, melanzane alla griglia, pomodorini, olive taggiasche, ricotta di mandorle e basilico</p>
+      </article>
+    </section>
+
+    <section class="group">
+      <h2>Crostoni</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">Lardoso</span><span class="all">1·3·5·6·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 9,00</span></div>
+        <p class="desc">Lardo del Berlinghetto, olio EVO, sale grosso e rosmarino</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Base</span><span class="all">1·3·5·6·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 9,00</span></div>
+        <p class="desc">Pomodorini Datterini, olio all’aglio e origano essiccato</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Acciughe</span><span class="all">1·3·4·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 10,50</span></div>
+        <p class="desc">Pomodoro in salsa, mozzarella e acciughe del Cantabrico</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Sgambato</span><span class="all">1·3·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 10,50</span></div>
+        <p class="desc">Pomodoro in salsa, mozzarella e Sgambato del Berlinghetto</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Tonnato</span><span class="all">*1·3·4·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 19,50</span></div>
+        <p class="desc">Impasto nero, pomodoro in salsa, tonno rosso fresco, bufala e pesto alla siciliana</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Vegano</span><span class="all">*1·3·5·6·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 15,00</span></div>
+        <p class="desc">Impasto nero, crema di zucca, mozzarella di anacardi, porcini e porro fritto</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Lo Zambo in Autunno</span><span class="all">1·3·5·6·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 18,00</span></div>
+        <p class="desc">Crema di porcini, mozzarella di anacardi, radicchio, funghi stufati e ricotta di mandorle</p>
+      </article>
+    </section>
+
+    <section class="group">
+      <h2>Dolci</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">TiramiSù dell’osteria</span><span class="all">1·3·5·7·15</span><span class="dots"></span><span class="price">€ 6,00</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Gnocco fritto con Nutella</span><span class="all">1·5·6·7·8·15</span><span class="dots"></span><span class="price">€ 8,50</span></div>
+        <p class="desc">Porzione abbondante</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Salame di cioccolato</span><span class="all">*1·3·7·15</span><span class="dots"></span><span class="price">€ 6,50</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Dolci del giorno</span><span class="all">#</span><span class="dots"></span><span class="price">Variabile</span></div>
+      </article>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <p class="marks"><b>*</b> Le pietanze contrassegnate possono essere costituite con alimenti congelati. &nbsp;·&nbsp; <b>#</b> Nei piatti contrassegnati si prega di chiedere al personale per gli eventuali allergeni.</p>
+    <div class="legend">
+      <span><b>1</b> Cereali contenenti glutine</span><span><b>2</b> Crostacei</span><span><b>3</b> Uova</span>
+      <span><b>4</b> Pesce</span><span><b>5</b> Arachidi</span><span><b>6</b> Soia</span>
+      <span><b>7</b> Latte e lattosio</span><span><b>8</b> Frutta a guscio</span><span><b>9</b> Sedano</span>
+      <span><b>10</b> Senape</span><span><b>11</b> Semi di sesamo</span><span><b>12</b> Anidride solforosa e solfiti</span>
+      <span><b>13</b> Lupini</span><span><b>14</b> Molluschi</span><span><b>15</b> Nichel</span>
+    </div>
+  </footer>
+
+  <div class="page-no">I</div>
+</section>
+
+<!-- ================= FACCIATA II — CUCINA ================= -->
+<section class="page" id="cucina">
+  <div class="head">
+  <header class="masthead">
+    <div class="brand-lockup">
+      <svg class="orn glass" viewBox="3.5 3.5 33 87" aria-hidden="true">
+        <path fill="#B41C4B" d="M5 7.2Q5 4.6 7.6 4.6H32.4Q35 4.6 35 7.2C35 26 29.4 45 20 45C10.6 45 5 26 5 7.2Z"/>
+        <path fill="#E4829D" d="M8.2 22.8C9.6 25.7 14 27.7 20 27.7C26 27.7 30.4 25.7 31.8 22.8C31.4 33.4 26.6 42.4 20 42.4C13.4 42.4 8.6 33.4 8.2 22.8Z"/>
+        <rect fill="#B41C4B" x="18.6" y="43" width="2.8" height="36"/>
+        <ellipse fill="#B41C4B" cx="20" cy="84" rx="11.5" ry="5.5"/>
+      </svg>
+      <img class="brand-logo" src="logo-src/logo.png" alt="Osteria dal Penna">
+      <svg class="orn bottle" viewBox="7.5 3 25 94" aria-hidden="true">
+        <path fill="#B41C4B" d="M15.4 3.5H24.6V13.2C24.6 17.4 25 20.6 26.4 23.8C28.8 29 32 33.6 32 41.2V92.4C32 95 30.4 96.6 27.8 96.6H12.2C9.6 96.6 8 95 8 92.4V41.2C8 33.6 11.2 29 13.6 23.8C15 20.6 15.4 17.4 15.4 13.2Z"/>
+        <rect fill="#E4829D" x="15.6" y="3.6" width="8.8" height="9"/>
+        <rect fill="#FBF7EC" x="15.6" y="12.9" width="8.8" height="1.2"/>
+        <rect fill="#FBF7EC" x="10.8" y="55" width="18.4" height="20" rx="1.2"/>
+        <rect fill="#E4829D" x="13.2" y="59.6" width="13.6" height="1.4"/>
+        <rect fill="#E4829D" x="13.2" y="63.6" width="13.6" height="1.4"/>
+        <rect fill="#E4829D" x="13.2" y="67.6" width="8.4" height="1.4"/>
+      </svg>
+    </div>
+    <div class="brand-rule"></div>
+    <div class="season">Menù d’Autunno 2026</div>
+  </header>
+
+  <h1 class="facciata">Cucina</h1>
+  <p class="facciata-sub">Taglieri, paste fresche, secondi e contorni della nostra osteria</p>
+  </div>
+
+  <div class="content">
+
+    <section class="group">
+      <h2>Antipasti</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">Tagliere di Salumi</span><span class="all">7·9·12·15</span><span class="dots"></span><span class="price">€ 10 / 18 / 30</span></div>
+        <p class="desc">Per uno, per due o per più di due. Misto di affettati e formaggi con giardiniera casera, solo per due o più di due</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Tagliere Vegetale</span><span class="all">5·6·8·9·11·12·13·15</span><span class="dots"></span><span class="price">€ 6 / 10 / 12 / 15</span></div>
+        <p class="desc">Scegli il numero di assaggi, servito in bamboo. Misto di creazioni del Penna a base di materia prima vegetale, max 4 gusti · al pezzo</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Salmì del giorno, polenta fritta e cioccolato fondente</span><span class="all">*1·5·7·8·9·12</span><span class="dots"></span><span class="price">€ 16,00</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Salmone marinato su focaccia nera, cipolla agrodolce e tzaziki</span><span class="all">*1·4·7·8·12·15</span><span class="dots"></span><span class="price">€ 17,00</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Gnocco Fritto bianco</span><span class="all">1·3·5·6·7·8·10·11·13</span><span class="dots"></span><span class="price">€ 4,00</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Gnocco Fritto nero</span><span class="all">1·3·5·6·7·8·10·11·13</span><span class="dots"></span><span class="price">€ 4,50</span></div>
+        <p class="desc">Al carbone vegetale</p>
+      </article>
+    </section>
+
+    <section class="group">
+      <h2>Primi</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">Maccheroncini Cacio &amp; Pepe</span><span class="all">*1·3·6·7·8</span><span class="dots"></span><span class="price">€ 13,50</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Tagliolino al nero di seppia, calamari, salicornia e limone</span><span class="all">*1·2·3·4·6·8·9·12·14</span><span class="dots"></span><span class="price">€ 18,00</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Parmigiana di melanzane vegana</span><span class="all">*1·5·6·8·15</span><span class="dots"></span><span class="price">€ 17,00</span></div>
+        <p class="desc">Con pomodoro, soia e anacardo</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Lasagne al ragù</span><span class="all">*1·3·5·6·7·8·9·11</span><span class="dots"></span><span class="price">€ 13,50</span></div>
+        <p class="desc">Oppure maccheroncini al ragù</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Tagliatelle verdi, zucca, porcini e grana di anacardi al rosmarino</span><span class="all">*1·5·6·8·11</span><span class="dots"></span><span class="price">€ 17,00</span></div>
+      </article>
+    </section>
+
+    <section class="group">
+      <h2>Secondi</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">Carpaccio di black angus affumicato, misticanza, pomodorini e grana</span><span class="all">7·9·15</span><span class="dots"></span><span class="price">€ 18,00</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Hamburger del Penna con patate fritte</span><span class="all">*1·3·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 17,50</span></div>
+        <p class="desc">Pane pizza, carne di cavallo condita dal Penna, pomodori, cipolle caramellate e insalata</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Hamburger con patate fritte</span><span class="all">*1·3·5·6·7·8·10·11·13·15</span><span class="dots"></span><span class="price">€ 17,00</span></div>
+        <p class="desc">Pane pizza, carne di Fassona, pomodori, cipolle caramellate, insalata e cheddar</p>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Tagliata di pollo al rosmarino, purè di patate e fondo bruno</span><span class="all">*6·7·12·15</span><span class="dots"></span><span class="price">€ 19,00</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Proposta del Pescatore</span><span class="all">#</span><span class="dots"></span><span class="price">Variabile</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Proposta del Macellaio</span><span class="all">#</span><span class="dots"></span><span class="price">Variabile</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Proposta del Contadino che ha incontrato lo Chef</span><span class="all">#</span><span class="dots"></span><span class="price">Variabile</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Per i più piccoli: cotoletta di pollo e patatine</span><span class="all">*1·3·5·7·8</span><span class="dots"></span><span class="price">€ 16,00</span></div>
+      </article>
+    </section>
+
+    <section class="group">
+      <h2>Formaggi</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">Tagliere con formaggi e marmellatine della casa</span><span class="all">7·9·10·12·15</span><span class="dots"></span><span class="price">€ 17,50</span></div>
+        <p class="desc">Gorgo al cucchiaio, Grana Padano, Pecorini e marmellate del giorno</p>
+      </article>
+    </section>
+
+    <section class="group">
+      <h2>Contorni</h2>
+
+      <article class="dish">
+        <div class="row"><span class="name">Focaccia Pane</span><span class="all">1·3·5·6·7·8·10·11·13</span><span class="dots"></span><span class="price">€ 5,50</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Insalata mista</span><span class="all">9·15</span><span class="dots"></span><span class="price">€ 5,00</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Patate fritte</span><span class="all">*1·5</span><span class="dots"></span><span class="price">€ 6,50</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Verdure alla griglia</span><span class="all">9·15</span><span class="dots"></span><span class="price">€ 6,50</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Giardiniera</span><span class="all">9·15</span><span class="dots"></span><span class="price">€ 4,00</span></div>
+      </article>
+
+      <article class="dish">
+        <div class="row"><span class="name">Purè di patate</span><span class="all">7·15</span><span class="dots"></span><span class="price">€ 5,50</span></div>
+      </article>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <p class="marks"><b>*</b> Le pietanze contrassegnate possono essere costituite con alimenti congelati. &nbsp;·&nbsp; <b>#</b> Nei piatti contrassegnati si prega di chiedere al personale per gli eventuali allergeni.</p>
+    <div class="legend">
+      <span><b>1</b> Cereali contenenti glutine</span><span><b>2</b> Crostacei</span><span><b>3</b> Uova</span>
+      <span><b>4</b> Pesce</span><span><b>5</b> Arachidi</span><span><b>6</b> Soia</span>
+      <span><b>7</b> Latte e lattosio</span><span><b>8</b> Frutta a guscio</span><span><b>9</b> Sedano</span>
+      <span><b>10</b> Senape</span><span><b>11</b> Semi di sesamo</span><span><b>12</b> Anidride solforosa e solfiti</span>
+      <span><b>13</b> Lupini</span><span><b>14</b> Molluschi</span><span><b>15</b> Nichel</span>
+    </div>
+  </footer>
+
+  <div class="page-no">II</div>
+</section>
+
+<script>
+  window.addEventListener('load', () => {
+    document.body.setAttribute('data-boxes', JSON.stringify([...document.querySelectorAll('.page')].map(pg => {
+      const r = pg.getBoundingClientRect();
+      const n = pg.querySelector('.page-no').getBoundingClientRect();
+      const c = pg.querySelector('.content');
+      const cr = c.getBoundingClientRect();
+      const f = pg.querySelector('.foot').getBoundingClientRect();
+      const h = pg.querySelector('.head').getBoundingClientRect();
+      return {
+        page: [Math.round(r.top), Math.round(r.height)],
+        head: [Math.round(h.top), Math.round(h.bottom)],
+        content: [Math.round(cr.top), Math.round(cr.bottom), c.scrollHeight, c.clientHeight],
+        foot: [Math.round(f.top), Math.round(f.bottom)],
+        no: [Math.round(n.top), Math.round(n.bottom)]
+      };
+    })));
+    const metrics = [...document.querySelectorAll('.page')].map((pg, i) => {
+      const c = pg.querySelector('.content');
+      const f = pg.querySelector('.foot');
+      const m = pg.querySelector('.masthead');
+      const t = pg.querySelector('h1');
+      const sub = pg.querySelector('.facciata-sub');
+      return {
+        i: i + 1,
+        pageOver: pg.scrollHeight - pg.clientHeight,
+        contentOverX: c.scrollWidth - c.clientWidth,
+        contentH: Math.round(c.getBoundingClientRect().height),
+        footH: Math.round(f.getBoundingClientRect().height),
+        headH: Math.round(m.getBoundingClientRect().height + t.getBoundingClientRect().height + (sub ? sub.getBoundingClientRect().height : 0))
+      };
+    });
+    document.body.setAttribute('data-metrics', JSON.stringify(metrics));
+    document.body.setAttribute('data-groups', JSON.stringify([...document.querySelectorAll('.page')].map(pg => {
+      const c = pg.querySelector('.content');
+      const cs = getComputedStyle(pg.querySelector('.group'));
+      return {
+        avail: Math.round(c.clientHeight),
+        groups: [...pg.querySelectorAll('.group')].map(g => ({
+          t: g.querySelector('h2') ? g.querySelector('h2').textContent.trim() : '?',
+          h: Math.round(g.getBoundingClientRect().height)
+        }))
+      };
+    })));
+    document.body.setAttribute('data-pages', String(document.querySelectorAll('.page').length));
+  });
+</script>
+</body>
+</html>

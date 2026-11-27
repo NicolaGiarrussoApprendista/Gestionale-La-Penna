@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Lista Vini Enoteca &mdash; Autunno 2026</title>
+<style>
+@page { size: 210mm 297mm; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Garamond", "Book Antiqua", serif;
+  color: #2a211c;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  /* sfondo identico su entrambe le facciate */
+  background: #f7efe2;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+/* ---- acquerello ---- */
+.acquerello {
+  position: absolute;
+  left: 3mm;
+  top: 1mm;
+  width: 56mm;
+  opacity: .92;
+}
+
+/* ---- marchio ---- */
+.marchio {
+  position: absolute;
+  left: 12mm;
+  top: 24mm;
+  width: 57mm;
+  text-align: center;
+  font-family: "Bernard MT Condensed", "Book Antiqua", serif;
+  font-size: 25pt;
+  line-height: 1.03;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: #9a9b9b;
+}
+.marchio span { display: block; }
+
+/* ---- tralcio ---- */
+.tralcio {
+  position: absolute;
+  left: 1.5mm;
+  top: 72mm;
+  width: 12mm;
+  height: 200mm;
+  opacity: .75;
+}
+
+/* ---- testata ---- */
+.testata {
+  position: absolute;
+  left: 80mm;
+  right: 12mm;
+  top: 11mm;
+  text-align: right;
+}
+.occhiello {
+  font-family: "Garamond", serif;
+  font-size: 5pt;
+  letter-spacing: .30em;
+  text-transform: uppercase;
+  color: #8a7461;
+}
+h1 {
+  margin: 3.2mm 0 0;
+  font-family: "Baskerville Old Face", serif;
+  font-weight: normal;
+  font-size: 16pt;
+  line-height: 1.06;
+  color: #943634;
+  letter-spacing: .005em;
+}
+h1 em {
+  display: block;
+  font-style: italic;
+  font-size: 18pt;
+}
+.sotto {
+  margin-top: 2.8mm;
+  font-family: "Garamond", serif;
+  font-style: italic;
+  font-size: 6.5pt;
+  letter-spacing: .16em;
+  color: #8a7461;
+}
+.ghirigori {
+  display: block;
+  width: 60mm;
+  height: 4mm;
+  margin: 1.8mm 0 0 auto;
+}
+
+/* ---- tabella ---- */
+.corpo {
+  position: absolute;
+  left: 12mm;
+  top: 56mm;
+  width: 186mm;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.w-reg  { width: 25mm; }
+.w-nm   { width: 68mm; }
+.w-deg  { width: 11mm; }
+.w-cl   { width: 8mm; }
+.w-casa { width: 36mm; }
+.w-bic  { width: 18mm; }
+.w-asp  { width: 20mm; }
+
+th, td {
+  padding: 0;
+  font-weight: normal;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+thead th {
+  font-family: "Garamond", serif;
+  font-size: 6pt;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: #a08a76;
+  padding-bottom: 1.4mm;
+  border-bottom: 0.4pt solid #dccab4;
+}
+thead th.c-bic, thead th.c-asp { color: #943634; }
+thead th.c-deg, thead th.c-cl {
+  font-size: 5.4pt;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+thead th.c-deg { padding-right: 1.4mm; }
+thead th.c-cl { padding-right: 2.2mm; }
+thead th.c-casa { padding-left: 2.4mm; }
+thead th.c-bic { padding-right: 3.2mm; }
+
+tbody tr { height: 4.20mm; }
+.p2 tbody tr { height: 4.20mm; }
+
+.c-reg  { text-align: left; }
+.c-nm   { text-align: left; }
+.c-deg  { text-align: right; padding-right: 1.4mm; }
+.c-cl   { text-align: right; padding-right: 2.2mm; }
+.c-casa { text-align: left; padding-left: 2.4mm; }
+.c-bic  { text-align: right; padding-right: 3.2mm; }
+.c-asp  { text-align: right; }
+
+td.c-nm {
+  font-size: 9.5pt;
+  font-weight: bold;
+  letter-spacing: .008em;
+  color: #241c18;
+}
+td.c-deg, td.c-cl {
+  font-size: 8.7pt;
+  color: #6f5d4e;
+}
+td.c-casa {
+  font-style: italic;
+  font-size: 9pt;
+  letter-spacing: .015em;
+  color: #7d6a5a;
+}
+td.c-bic, td.c-asp {
+  font-family: "Garamond", serif;
+  font-size: 9.3pt;
+  font-weight: normal;
+  color: #943634;
+}
+.e { font-size: .84em; opacity: .85; }
+
+.reg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  white-space: nowrap;
+  font-family: "Garamond", serif;
+  font-style: italic;
+  font-size: 10.2pt;
+  line-height: 1;
+  color: #943634;
+  letter-spacing: .01em;
+}
+td.c-reg { position: relative; }
+
+/* ---- separatori di sezione ---- */
+tr.sec { height: 6mm; }
+tr.sec td { padding: 0; }
+.secwrap {
+  height: 6mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.seclabel {
+  font-family: "Baskerville Old Face", serif;
+  font-size: 7pt;
+  line-height: 1;
+  letter-spacing: .30em;
+  margin-right: -.30em;
+  text-transform: uppercase;
+  color: #943634;
+}
+.secwrap .wave {
+  display: block;
+  width: 100%;
+  height: 2mm;
+  margin-top: .4mm;
+}
+
+/* ---- piede ---- */
+.piede {
+  position: absolute;
+  left: 32mm;
+  right: 32mm;
+  bottom: 9mm;
+  text-align: center;
+}
+.piede .onda { display: block; width: 100%; height: 4mm; }
+.cit {
+  margin: 1.4mm 0 0;
+  font-style: italic;
+  font-size: 6.6pt;
+  color: #8a7461;
+  letter-spacing: .015em;
+}
+.autore {
+  display: block;
+  margin-top: .8mm;
+  font-size: 5.4pt;
+  font-style: normal;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #a8927e;
+}
+
+.numero {
+  position: absolute;
+  right: 12mm;
+  bottom: 6mm;
+  font-family: "Garamond", serif;
+  font-style: italic;
+  font-size: 6pt;
+  color: #b09a86;
+}
+</style>
+</head>
+<body>
+
+<section class="page p1">
+  <img class="acquerello" src="acquerello-vino.png" alt="Osteria dal Penna">
+
+  <div class="marchio" aria-hidden="true">
+    <span>Osteria</span><span>dal</span><span>Penna</span>
+  </div>
+
+  <svg class="tralcio" viewBox="0 0 14 200" aria-hidden="true">
+    <path d="M7 0 C 1.8 16, 12.2 32, 7 48 C 1.8 64, 12.2 80, 7 96
+             C 1.8 112, 12.2 128, 7 144 C 1.8 160, 12.2 176, 7 200"
+          fill="none" stroke="#943634" stroke-width="0.45" stroke-linecap="round"/>
+    <g fill="#943634" opacity=".85">
+      <ellipse cx="10.8" cy="32" rx="2.1" ry="0.85" transform="rotate(-32 10.8 32)"/>
+      <ellipse cx="3.2" cy="80" rx="2.1" ry="0.85" transform="rotate(32 3.2 80)"/>
+      <ellipse cx="10.8" cy="128" rx="2.1" ry="0.85" transform="rotate(-32 10.8 128)"/>
+      <ellipse cx="3.2" cy="176" rx="2.1" ry="0.85" transform="rotate(32 3.2 176)"/>
+    </g>
+  </svg>
+
+  <header class="testata">
+    <div class="occhiello">Enoteca</div>
+    <h1>Lista vini <em>bianchi e rosati</em></h1>
+    <div class="sotto">Autunno 2026</div>
+    <svg class="ghirigori" viewBox="0 0 320 26" aria-hidden="true">
+      <path d="M2 15 C 32 2, 62 24, 92 13 C 122 2, 152 24, 182 13
+               C 212 2, 242 24, 272 13 C 294 5, 308 8, 318 12"
+            fill="none" stroke="#943634" stroke-width="0.8" stroke-linecap="round"/>
+      <circle cx="318" cy="12" r="1.5" fill="#943634"/>
+      <circle cx="310" cy="8" r="0.9" fill="#943634" opacity=".55"/>
+    </svg>
+  </header>
+
+  <div class="corpo">
+    <table>
+      <colgroup>
+        <col class="w-reg"><col class="w-nm"><col class="w-deg"><col class="w-cl">
+        <col class="w-casa"><col class="w-bic"><col class="w-asp">
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="c-reg"></th>
+          <th class="c-nm"></th>
+          <th class="c-deg">&deg;</th>
+          <th class="c-cl">cl</th>
+          <th class="c-casa">Casa</th>
+          <th class="c-bic">Bicchiere</th>
+          <th class="c-asp">Asporto</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr class="sec"><td colspan="7"><div class="secwrap"><div class="seclabel">Bianchi fermi</div><svg class="wave" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 C 50 0, 100 12, 150 6 C 200 0, 250 12, 300 6 C 350 0, 400 12, 450 6 C 500 0, 550 12, 600 6" fill="none" stroke="#c9a98f" stroke-width="0.6" vector-effect="non-scaling-stroke"/><circle cx="1.6" cy="6" r="1.4" fill="#943634" opacity=".45"/><circle cx="598.4" cy="6" r="1.4" fill="#943634" opacity=".45"/></svg></div></td></tr>
+<tr><td class="c-reg"><span class="reg">Alsace</span></td><td class="c-nm">Pinot blanc d’Alsace</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Rolly Gasmann</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;18,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Trentino</span></td><td class="c-nm">Pfefferer</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"><span class="e">€</span>&nbsp;5,00</td><td class="c-asp"><span class="e">€</span>&nbsp;12,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Gewurtztraminer Base</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"><span class="e">€</span>&nbsp;6,00</td><td class="c-asp"><span class="e">€</span>&nbsp;16,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Chardonnay Altkirch</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;14,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Pinot Bianco Berg</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;20,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Pfefferer Sun</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;9,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Gewurztraminer Ris. Perelise</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;17,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Moscato bianco Ris. Sand</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;16,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Sauvignon la Foa</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;30,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Friuli</span></td><td class="c-nm">Ribolla gialla</td><td class="c-deg">12°</td><td class="c-cl">75</td><td class="c-casa">Specogna</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;15,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Lombardia</span></td><td class="c-nm">Lugana Eufrasia</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Sgreva</td><td class="c-bic"><span class="e">€</span>&nbsp;4,50</td><td class="c-asp"><span class="e">€</span>&nbsp;9,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Lugana Sirmio</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Sgreva</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;13,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Lugana</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Ottella</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;17,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Lugana Le Crete</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Ottella</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;18,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Riesling</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Tenute del Garda</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;16,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Chardonnay del Garda D’Alloro</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Tenuta Maddalena</td><td class="c-bic"><span class="e">€</span>&nbsp;5,00</td><td class="c-asp"><span class="e">€</span>&nbsp;11,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Chardonnay Bio Amphora</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Tenuta Maddalena</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;23,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Torre d’orti Garda Doc</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Cavalchina</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;11,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Veneto</span></td><td class="c-nm">Custoza Superiore Amedeo</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Cavalchina</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;13,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Toscana</span></td><td class="c-nm">Se di Bio (Candia)</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Marco Verona</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;25,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Per Medé Bio (Candia)</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Marco Verona</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;30,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Umbria</span></td><td class="c-nm">La Randa</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Cesarini Sartori</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;13,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Olmobuco</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Cesarini Sartori</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;14,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Marche</span></td><td class="c-nm">Verdicchio di jesi</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Montecappone</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;14,00</td></tr>
+<tr class="sec"><td colspan="7"><div class="secwrap"><div class="seclabel">Bolle italiane e poi francesi</div><svg class="wave" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 C 50 0, 100 12, 150 6 C 200 0, 250 12, 300 6 C 350 0, 400 12, 450 6 C 500 0, 550 12, 600 6" fill="none" stroke="#c9a98f" stroke-width="0.6" vector-effect="non-scaling-stroke"/><circle cx="1.6" cy="6" r="1.4" fill="#943634" opacity=".45"/><circle cx="598.4" cy="6" r="1.4" fill="#943634" opacity=".45"/></svg></div></td></tr>
+<tr><td class="c-reg"><span class="reg">Alto Adige</span></td><td class="c-nm">Premiere brut</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Villa Rinaldi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;31,50</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Imperiale brut</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Villa Rinaldi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;43,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Rosè rosa brut</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Villa Rinaldi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;47,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Res. Supreme extra brut</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Villa Rinaldi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;87,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Piemonte</span></td><td class="c-nm">Metodo classico rosato (Nebbiolo)</td><td class="c-deg">12°</td><td class="c-cl">75</td><td class="c-casa">La Piemontina</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;25,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Lombardia</span></td><td class="c-nm">Metodo classico Tempesta</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Tenuta Maddalena</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;18,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Franciacorta Dosaggio Zero 61 Nature</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Berlucchi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;33,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Franciacorta 61 Saten</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Berlucchi</td><td class="c-bic"><span class="e">€</span>&nbsp;7,00</td><td class="c-asp"><span class="e">€</span>&nbsp;24,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Franciacorta 61 Rosé</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Berlucchi</td><td class="c-bic"><span class="e">€</span>&nbsp;7,00</td><td class="c-asp"><span class="e">€</span>&nbsp;24,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Franciacorta 61 Extra Brut</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Berlucchi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;21,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Franciacorta Cuvee Royal Brut</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Marchese Antinori</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;31,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Franciacorta Dosaggio zero 2015</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Lo sparviere</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;40,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Desiderio Brut Rosè</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Sgreva</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;12,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Veneto</span></td><td class="c-nm">Prosecco DOCG Tittoni</td><td class="c-deg">11,5°</td><td class="c-cl">75</td><td class="c-casa">Tordera</td><td class="c-bic"><span class="e">€</span>&nbsp;5,00</td><td class="c-asp"><span class="e">€</span>&nbsp;11,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Metodo classico Durello</td><td class="c-deg">11,5°</td><td class="c-cl">75</td><td class="c-casa">Le Guaite di Noemi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;22,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Francia</span></td><td class="c-nm">Champagne Gran Brut</td><td class="c-deg">12°</td><td class="c-cl">75</td><td class="c-casa">Perrier-Jouet</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;65,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Champagne Premier cru brut Rosé</td><td class="c-deg">12°</td><td class="c-cl">75</td><td class="c-casa">Autréau</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;35,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Champagne Blanc de blancs</td><td class="c-deg">12°</td><td class="c-cl">75</td><td class="c-casa">Franck Bonville</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;55,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Champagne Blanc de noir</td><td class="c-deg">12°</td><td class="c-cl">75</td><td class="c-casa">Deveaux</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;50,00</td></tr>
+<tr class="sec"><td colspan="7"><div class="secwrap"><div class="seclabel">Rosati fermi</div><svg class="wave" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 C 50 0, 100 12, 150 6 C 200 0, 250 12, 300 6 C 350 0, 400 12, 450 6 C 500 0, 550 12, 600 6" fill="none" stroke="#c9a98f" stroke-width="0.6" vector-effect="non-scaling-stroke"/><circle cx="1.6" cy="6" r="1.4" fill="#943634" opacity=".45"/><circle cx="598.4" cy="6" r="1.4" fill="#943634" opacity=".45"/></svg></div></td></tr>
+<tr><td class="c-reg"><span class="reg">Lombardia</span></td><td class="c-nm">Chiaretto Rosabel</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Sgreva</td><td class="c-bic"><span class="e">€</span>&nbsp;4,50</td><td class="c-asp"><span class="e">€</span>&nbsp;9,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Valtènesi Riviera del Garda DOC</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Tenute del Garda</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;14,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">L’aura</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Botticino</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;17,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Pfefferer Pink</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;12,00</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="piede">
+    <svg class="onda" viewBox="0 0 420 14" aria-hidden="true">
+      <path d="M0 7 C 35 0, 70 14, 105 7 C 140 0, 175 14, 210 7
+               C 245 0, 280 14, 315 7 C 350 0, 385 14, 420 7"
+            fill="none" stroke="#c9a98f" stroke-width="0.7"
+            vector-effect="non-scaling-stroke"/>
+      <circle cx="210" cy="7" r="1.6" fill="#943634"/>
+    </svg>
+    <p class="cit">&ldquo;Il vino è la poesia della terra.&rdquo;<span class="autore">Mario Soldati</span></p>
+  </footer>
+
+  <div class="numero">1</div>
+</section>
+
+
+<section class="page p2">
+  <img class="acquerello" src="acquerello-vino.png" alt="Osteria dal Penna">
+
+  <div class="marchio" aria-hidden="true">
+    <span>Osteria</span><span>dal</span><span>Penna</span>
+  </div>
+
+  <svg class="tralcio" viewBox="0 0 14 200" aria-hidden="true">
+    <path d="M7 0 C 1.8 16, 12.2 32, 7 48 C 1.8 64, 12.2 80, 7 96
+             C 1.8 112, 12.2 128, 7 144 C 1.8 160, 12.2 176, 7 200"
+          fill="none" stroke="#943634" stroke-width="0.45" stroke-linecap="round"/>
+    <g fill="#943634" opacity=".85">
+      <ellipse cx="10.8" cy="32" rx="2.1" ry="0.85" transform="rotate(-32 10.8 32)"/>
+      <ellipse cx="3.2" cy="80" rx="2.1" ry="0.85" transform="rotate(32 3.2 80)"/>
+      <ellipse cx="10.8" cy="128" rx="2.1" ry="0.85" transform="rotate(-32 10.8 128)"/>
+      <ellipse cx="3.2" cy="176" rx="2.1" ry="0.85" transform="rotate(32 3.2 176)"/>
+    </g>
+  </svg>
+
+  <header class="testata">
+    <div class="occhiello">Enoteca</div>
+    <h1>Lista vini <em>rossi</em></h1>
+    <div class="sotto">Autunno 2026</div>
+    <svg class="ghirigori" viewBox="0 0 320 26" aria-hidden="true">
+      <path d="M2 15 C 32 2, 62 24, 92 13 C 122 2, 152 24, 182 13
+               C 212 2, 242 24, 272 13 C 294 5, 308 8, 318 12"
+            fill="none" stroke="#943634" stroke-width="0.8" stroke-linecap="round"/>
+      <circle cx="318" cy="12" r="1.5" fill="#943634"/>
+      <circle cx="310" cy="8" r="0.9" fill="#943634" opacity=".55"/>
+    </svg>
+  </header>
+
+  <div class="corpo">
+    <table>
+      <colgroup>
+        <col class="w-reg"><col class="w-nm"><col class="w-deg"><col class="w-cl">
+        <col class="w-casa"><col class="w-bic"><col class="w-asp">
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="c-reg"></th>
+          <th class="c-nm"></th>
+          <th class="c-deg">&deg;</th>
+          <th class="c-cl">cl</th>
+          <th class="c-casa">Casa</th>
+          <th class="c-bic">Bicchiere</th>
+          <th class="c-asp">Asporto</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr><td class="c-reg"><span class="reg">Trentino</span></td><td class="c-nm">Pinot Nero base</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;15,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Pinot Nero Ris. St Daniel</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;21,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Pinot Nero Ris. La Fòa</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;39,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Lagrein Ris. Mantsch</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;21,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Lagrein Ris. Gries</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Colterenzio</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;34,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Piemonte</span></td><td class="c-nm">Barolo Castelletto 2018</td><td class="c-deg">14,5°</td><td class="c-cl">75</td><td class="c-casa">Forte Masso</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;38,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Langhe Nebbiolo</td><td class="c-deg">14,0°</td><td class="c-cl">75</td><td class="c-casa">Forte Masso</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;17,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Barbera D’Alba Superiore</td><td class="c-deg">14,5°</td><td class="c-cl">75</td><td class="c-casa">Forte Masso</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;18,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Friuli</span></td><td class="c-nm">Tinianum</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Villa Vitas</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;28,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Veneto</span></td><td class="c-nm">Campo Sireso</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Ottella</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;20,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Amarone della Volta</td><td class="c-deg">16°</td><td class="c-cl">75</td><td class="c-casa">Ripa della Volta</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;65,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Amarone di Noemi 2013</td><td class="c-deg">17°</td><td class="c-cl">75</td><td class="c-casa">Le Guaite di Noemi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;60,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Valpolicella Superiore 2014</td><td class="c-deg">15°</td><td class="c-cl">75</td><td class="c-casa">Le Guaite di Noemi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;29,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Ripasso Superiore 2013</td><td class="c-deg">15,5°</td><td class="c-cl">75</td><td class="c-casa">Le Guaite di Noemi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;36,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Valpolicella Thano 2018</td><td class="c-deg">12°</td><td class="c-cl">75</td><td class="c-casa">Le Guaite di Noemi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;20,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Recioto Torre D’orti 2019</td><td class="c-deg">16°</td><td class="c-cl">50</td><td class="c-casa">Cavalchina</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;36,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Rosso Verona Torre D’Orti</td><td class="c-deg">14,5°</td><td class="c-cl">75</td><td class="c-casa">Cavalchina</td><td class="c-bic"><span class="e">€</span>&nbsp;4,50</td><td class="c-asp"><span class="e">€</span>&nbsp;9,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Ripasso Torre D’Orti</td><td class="c-deg">14,5°</td><td class="c-cl">75</td><td class="c-casa">Cavalchina</td><td class="c-bic"><span class="e">€</span>&nbsp;6,00</td><td class="c-asp"><span class="e">€</span>&nbsp;13,50</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Amarone Torre D’Orti 2021</td><td class="c-deg">16,5°</td><td class="c-cl">75</td><td class="c-casa">Cavalchina</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;34,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Amarone Brolo Camozzini 2017</td><td class="c-deg">17,5°</td><td class="c-cl">75</td><td class="c-casa">Cavalchina</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;90,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Amarone classico 2021</td><td class="c-deg">15,5°</td><td class="c-cl">75</td><td class="c-casa">Domini Veneti</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;40,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Amarone Jago 2017</td><td class="c-deg">16,5°</td><td class="c-cl">75</td><td class="c-casa">Domini Veneti</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;65,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Lombardia</span></td><td class="c-nm">Etereo</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Sgreva</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;9,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Suono di Gong</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Sgreva</td><td class="c-bic"><span class="e">€</span>&nbsp;5,50</td><td class="c-asp"><span class="e">€</span>&nbsp;16,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Garda Merlot Faial 2018</td><td class="c-deg">16,5°</td><td class="c-cl">75</td><td class="c-casa">Prendina</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;28,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Cabernet Alto Mincio La Pietra</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Tenuta Maddalena</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;18,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Garda Merlot Il Cervo</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Tenuta Maddalena</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;16,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Rosso Alto Mincio Piume Rosse</td><td class="c-deg">14,5°</td><td class="c-cl">75</td><td class="c-casa">Tenute Maddalena</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;44,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Botticino Ulivi</td><td class="c-deg">13°</td><td class="c-cl">75</td><td class="c-casa">Noventa</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;17,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Botticino Pia del la Tesa</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Noventa</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;28,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Botticino Gobbio</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Noventa</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;40,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Garda Groppello Lucone</td><td class="c-deg">12,5°</td><td class="c-cl">75</td><td class="c-casa">Tenute del Garda</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;15,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Toscana</span></td><td class="c-nm">Bolgheri Ruit Hora</td><td class="c-deg">14,5°</td><td class="c-cl">75</td><td class="c-casa">Caccia al Piano</td><td class="c-bic"><span class="e">€</span>&nbsp;7,50</td><td class="c-asp"><span class="e">€</span>&nbsp;24,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Bolgheri Superiore</td><td class="c-deg">14,5°</td><td class="c-cl">75</td><td class="c-casa">Caccia al Piano</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;70,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Rosso di Montalcino</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Lambardi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;25,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Brunello di Montalcino</td><td class="c-deg">14,5°</td><td class="c-cl">75</td><td class="c-casa">Lambardi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;59,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Chianti classico</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Castello di Radda</td><td class="c-bic"><span class="e">€</span>&nbsp;6,00</td><td class="c-asp"><span class="e">€</span>&nbsp;17,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Grottaia</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Caccia al Piano</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;16,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Lazio</span></td><td class="c-nm">Tellus</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Cotarella</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;13,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Montiano 2018</td><td class="c-deg">14,5°</td><td class="c-cl">75</td><td class="c-casa">Cotarella</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;55,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Abruzzo</span></td><td class="c-nm">Montepulciano La Regia specula</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Orlando Pucci Ponn</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;12,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Umbria</span></td><td class="c-nm">Rosso Bastardo</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Cesarini Sartori</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;13,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Benozzo</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Cesarini Sartori</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;17,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Sagrantino di Montefalco Villarode</td><td class="c-deg">15°</td><td class="c-cl">75</td><td class="c-casa">Cesarini Sartori</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;24,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Sagrantino di Montefalco 2003</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Cesarini Sartori</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;85,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Merlò</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Cesarini Sartori</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;23,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Puglia</span></td><td class="c-nm">Primitivo Mammamè</td><td class="c-deg">15°</td><td class="c-cl">75</td><td class="c-casa">Mastronardi</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;19,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Campania</span></td><td class="c-nm">Aglianico Riserva Sannio Arcano</td><td class="c-deg">14°</td><td class="c-cl">75</td><td class="c-casa">Terre Stregate</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;31,00</td></tr>
+<tr><td class="c-reg"><span class="reg">Sicilia</span></td><td class="c-nm">Nero d’Avola base Feud’O Rosso</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Gambino</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;14,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Etna Rosso Superiore Tifeo</td><td class="c-deg">13,5°</td><td class="c-cl">75</td><td class="c-casa">Gambino</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;19,00</td></tr>
+<tr><td class="c-reg"></td><td class="c-nm">Nero d’Avola riserva Duvanera</td><td class="c-deg">14,5°</td><td class="c-cl">75</td><td class="c-casa">Gambino</td><td class="c-bic"></td><td class="c-asp"><span class="e">€</span>&nbsp;18,00</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="piede">
+    <svg class="onda" viewBox="0 0 420 14" aria-hidden="true">
+      <path d="M0 7 C 35 0, 70 14, 105 7 C 140 0, 175 14, 210 7
+               C 245 0, 280 14, 315 7 C 350 0, 385 14, 420 7"
+            fill="none" stroke="#c9a98f" stroke-width="0.7"
+            vector-effect="non-scaling-stroke"/>
+      <circle cx="210" cy="7" r="1.6" fill="#943634"/>
+    </svg>
+    <p class="cit">&ldquo;La vita è troppo breve per bere vini mediocri.&rdquo;<span class="autore">Johann Wolfgang von Goethe</span></p>
+  </footer>
+
+  <div class="numero">2</div>
+</section>
+
+</body>
+</html>

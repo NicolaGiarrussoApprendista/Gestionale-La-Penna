@@ -1,0 +1,126 @@
+{
+  "name": "Pennaappbac Weekly HR & Turnazioni Scenario",
+  "description": "Make.com (Integromat) scenario for weekly staff scheduling, turnazioni (33% vs 36%), and seasonal menu checks",
+  "version": 1,
+  "trigger": {
+    "type": "schedule",
+    "cron": "0 20 * * 0",
+    "timezone": "Europe/Rome"
+  },
+  "modules": [
+    {
+      "id": 1,
+      "name": "Cron Trigger Sunday 20:00",
+      "type": "make/schedule",
+      "parameters": {
+        "cron": "0 20 * * 0",
+        "timezone": "Europe/Rome"
+      }
+    },
+    {
+      "id": 2,
+      "name": "HTTP - Fetch 3-Year Historical Revenue & Football/Holiday Factors",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/hr/revenue-predictions",
+        "method": "POST",
+        "body": {
+          "target_week_start": "{{addDays(now, 1) | formatDate('YYYY-MM-DD')}}",
+          "years_back": 3,
+          "include_football_matches": true,
+          "include_holidays": true,
+          "include_weather_forecast": true
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Supabase - Read Employee Records & Potential Ratings",
+      "type": "supabase/execute-sql",
+      "parameters": {
+        "sql": "SELECT id, name, role, contract_hours, hourly_cost, employer_potential_score, peer_potential_score, remaining_ferie_days, remaining_rol_hours FROM employees WHERE is_active = true"
+      }
+    },
+    {
+      "id": 4,
+      "name": "HTTP - Generate 2 Turnazioni Solutions (33% & 36% Labor Cost)",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/hr/generate-turnazioni",
+        "method": "POST",
+        "body": {
+          "target_week": "{{addDays(now, 1) | formatDate('YYYY-MM-DD')}}",
+          "revenue_predictions": "{{2.body.daily_predictions}}",
+          "employees": "{{3.body}}",
+          "target_incidences": [0.33, 0.36]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "HTTP - Check Seasonal Menu Change Date",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/menu-seasonal/check-trigger",
+        "method": "POST",
+        "body": {
+          "current_date": "{{addDays(now, 1) | formatDate('YYYY-MM-DD')}}"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Router - If Seasonal Menu Change Triggered",
+      "type": "make/router",
+      "routes": [
+        {
+          "condition": "{{5.body.requires_menu_change == true}}",
+          "target_module_id": 7
+        },
+        {
+          "condition": "{{5.body.requires_menu_change == false}}",
+          "target_module_id": 8
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "HTTP - Generate New Seasonal Menu PDF & Web Views",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/menu-seasonal/create",
+        "method": "POST",
+        "body": {
+          "season": "{{5.body.target_season}}",
+          "year": "{{5.body.target_year}}",
+          "sections": ["copertina", "cucina", "pizzeria", "vini_bianchi_bollicine", "vini_rossi", "bar", "serate", "allergeni"],
+          "recalculate_prices_from_excel": true
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "HTTP - Save Draft Turnazioni to Manager Dashboard",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/hr/turnazioni/save-draft",
+        "method": "POST",
+        "body": {
+          "week_start": "{{addDays(now, 1) | formatDate('YYYY-MM-DD')}}",
+          "solution_33": "{{4.body.solution_33}}",
+          "solution_36": "{{4.body.solution_36}}"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Email - Send Weekly Manager Packet for Review",
+      "type": "email/send-email",
+      "parameters": {
+        "to": ["manager@pennaapp.com", "titolare@pennaapp.com"],
+        "subject": "Pennaapp - Pacchetto Settimanale Turni & Previsioni (Settimana {{addDays(now, 1) | formatDate('DD/MM/YYYY')}})",
+        "html_body": "<h3>Turnazioni & Previsioni Settimanali</h3><p>Le 2 proposte di turnazione per la prossima settimana sono pronte per la revisione interattiva sulla dashboard:</p><ul><li><b>Soluzione A (33% costo personale):</b> €{{4.body.solution_33.total_cost}} (Incidenza {{4.body.solution_33.actual_incidence}}%)</li><li><b>Soluzione B (36% costo personale):</b> €{{4.body.solution_36.total_cost}} (Incidenza {{4.body.solution_36.actual_incidence}}%)</li></ul><p>Accedi alla dashboard per apportare modifiche interattive prima della pubblicazione finale.</p>"
+      }
+    }
+  ]
+}

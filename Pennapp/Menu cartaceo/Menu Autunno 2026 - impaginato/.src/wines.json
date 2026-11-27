@@ -1,0 +1,512 @@
+[
+ {
+  "region": "Trentino",
+  "name": "Pinot Nero base",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Colterenzio",
+  "glass": "",
+  "bottle": "€ 26,00",
+  "takeaway": "€ 15,00"
+ },
+ {
+  "region": "Trentino",
+  "name": "Pinot Nero Ris. St Daniel",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Colterenzio",
+  "glass": "",
+  "bottle": "€ 39,00",
+  "takeaway": "€ 21,00"
+ },
+ {
+  "region": "Trentino",
+  "name": "Pinot Nero Ris. La Fòa",
+  "deg": "14°",
+  "cl": "75",
+  "casa": "Colterenzio",
+  "glass": "",
+  "bottle": "€ 68,00",
+  "takeaway": "€ 39,00"
+ },
+ {
+  "region": "Trentino",
+  "name": "Lagrein Ris. Mantsch",
+  "deg": "13°",
+  "cl": "75",
+  "casa": "Colterenzio",
+  "glass": "",
+  "bottle": "€ 36,00",
+  "takeaway": "€ 21,00"
+ },
+ {
+  "region": "Trentino",
+  "name": "Lagrein Ris. Gries",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Colterenzio",
+  "glass": "",
+  "bottle": "€ 59,00",
+  "takeaway": "€ 34,00"
+ },
+ {
+  "region": "Piemonte",
+  "name": "Barolo Castelletto 2018",
+  "deg": "14,5°",
+  "cl": "75",
+  "casa": "Forte Masso",
+  "glass": "",
+  "bottle": "€ 65,00",
+  "takeaway": "€ 38,00"
+ },
+ {
+  "region": "Piemonte",
+  "name": "Langhe Nebbiolo",
+  "deg": "14,0°",
+  "cl": "75",
+  "casa": "Forte Masso",
+  "glass": "",
+  "bottle": "€ 28,00",
+  "takeaway": "€ 17,00"
+ },
+ {
+  "region": "Piemonte",
+  "name": "Barbera D’Alba Superiore",
+  "deg": "14,5°",
+  "cl": "75",
+  "casa": "Forte Masso",
+  "glass": "",
+  "bottle": "€ 32,00",
+  "takeaway": "€ 18,00"
+ },
+ {
+  "region": "Friuli",
+  "name": "Tinianum",
+  "deg": "13°",
+  "cl": "75",
+  "casa": "Villa Vitas",
+  "glass": "",
+  "bottle": "€ 48,00",
+  "takeaway": "€ 28,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Campo Sireso",
+  "deg": "14°",
+  "cl": "75",
+  "casa": "Ottella",
+  "glass": "",
+  "bottle": "€ 38,00",
+  "takeaway": "€ 20,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Amarone della Volta",
+  "deg": "16°",
+  "cl": "75",
+  "casa": "Ripa della Volta",
+  "glass": "",
+  "bottle": "€ 110,00",
+  "takeaway": "€ 65,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Amarone di Noemi 2013",
+  "deg": "17°",
+  "cl": "75",
+  "casa": "Le Guaite di Noemi",
+  "glass": "",
+  "bottle": "€ 105,00",
+  "takeaway": "€ 60,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Valpolicella Superiore 2014",
+  "deg": "15°",
+  "cl": "75",
+  "casa": "Le Guaite di Noemi",
+  "glass": "",
+  "bottle": "€ 49,00",
+  "takeaway": "€ 29,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Ripasso Superiore 2013",
+  "deg": "15,5°",
+  "cl": "75",
+  "casa": "Le Guaite di Noemi",
+  "glass": "",
+  "bottle": "€ 62,00",
+  "takeaway": "€ 36,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Valpolicella Thano 2018",
+  "deg": "12°",
+  "cl": "75",
+  "casa": "Le Guaite di Noemi",
+  "glass": "",
+  "bottle": "€ 34,00",
+  "takeaway": "€ 20,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Recioto Torre D’orti 2019",
+  "deg": "16°",
+  "cl": "50",
+  "casa": "Cavalchina",
+  "glass": "",
+  "bottle": "€ 62,00",
+  "takeaway": "€ 36,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Rosso Verona Torre D’Orti",
+  "deg": "14,5°",
+  "cl": "75",
+  "casa": "Cavalchina",
+  "glass": "€ 4,50",
+  "bottle": "€ 20,00",
+  "takeaway": "€ 9,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Ripasso Torre D’Orti",
+  "deg": "14,5°",
+  "cl": "75",
+  "casa": "Cavalchina",
+  "glass": "€ 6,00",
+  "bottle": "€ 28,00",
+  "takeaway": "€ 13,50"
+ },
+ {
+  "region": "Veneto",
+  "name": "Amarone Torre D’Orti 2021",
+  "deg": "16,5°",
+  "cl": "75",
+  "casa": "Cavalchina",
+  "glass": "",
+  "bottle": "€ 58,00",
+  "takeaway": "€ 34,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Amarone Brolo Camozzini 2017",
+  "deg": "17,5°",
+  "cl": "75",
+  "casa": "Cavalchina",
+  "glass": "",
+  "bottle": "€ 160,00",
+  "takeaway": "€ 90,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Amarone classico 2021",
+  "deg": "15,5°",
+  "cl": "75",
+  "casa": "Domini Veneti",
+  "glass": "",
+  "bottle": "€ 75,00",
+  "takeaway": "€ 40,00"
+ },
+ {
+  "region": "Veneto",
+  "name": "Amarone Jago 2017",
+  "deg": "16,5°",
+  "cl": "75",
+  "casa": "Domini Veneti",
+  "glass": "",
+  "bottle": "€ 125,00",
+  "takeaway": "€ 65,00"
+ },
+ {
+  "region": "Lombardia",
+  "name": "Etereo",
+  "deg": "13°",
+  "cl": "75",
+  "casa": "Sgreva",
+  "glass": "",
+  "bottle": "€ 20,00",
+  "takeaway": "€ 9,00"
+ },
+ {
+  "region": "Lombardia",
+  "name": "Suono di Gong",
+  "deg": "13°",
+  "cl": "75",
+  "casa": "Sgreva",
+  "glass": "€ 5,50",
+  "bottle": "€ 28,00",
+  "takeaway": "€ 16,00"
+ },
+ {
+  "region": "Lombardia",
+  "name": "Garda Merlot Faial 2018",
+  "deg": "16,5°",
+  "cl": "75",
+  "casa": "Prendina",
+  "glass": "",
+  "bottle": "€ 54,00",
+  "takeaway": "€ 28,00"
+ },
+ {
+  "region": "Lombardia",
+  "name": "Cabernet Alto Mincio La Pietra",
+  "deg": "14°",
+  "cl": "75",
+  "casa": "Tenuta Maddalena",
+  "glass": "",
+  "bottle": "€ 33,00",
+  "takeaway": "€ 18,00"
+ },
+ {
+  "region": "Lombardia",
+  "name": "Garda Merlot Il Cervo",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Tenuta Maddalena",
+  "glass": "",
+  "bottle": "€ 29,00",
+  "takeaway": "€ 16,00"
+ },
+ {
+  "region": "Lombardia",
+  "name": "Rosso Alto Mincio Piume Rosse",
+  "deg": "14,5°",
+  "cl": "75",
+  "casa": "Tenute Maddalena",
+  "glass": "",
+  "bottle": "€ 75,00",
+  "takeaway": "€ 44,00"
+ },
+ {
+  "region": "Lombardia",
+  "name": "Botticino Ulivi",
+  "deg": "13°",
+  "cl": "75",
+  "casa": "Noventa",
+  "glass": "",
+  "bottle": "€ 29,00",
+  "takeaway": "€ 17,00"
+ },
+ {
+  "region": "Lombardia",
+  "name": "Botticino Pia del la Tesa",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Noventa",
+  "glass": "",
+  "bottle": "€ 49,00",
+  "takeaway": "€ 28,00"
+ },
+ {
+  "region": "Lombardia",
+  "name": "Botticino Gobbio",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Noventa",
+  "glass": "",
+  "bottle": "€ 72,00",
+  "takeaway": "€ 40,00"
+ },
+ {
+  "region": "Lombardia",
+  "name": "Garda Groppello Lucone",
+  "deg": "12,5°",
+  "cl": "75",
+  "casa": "Tenute del Garda",
+  "glass": "",
+  "bottle": "€ 29,00",
+  "takeaway": "€ 15,00"
+ },
+ {
+  "region": "Toscana",
+  "name": "Bolgheri Ruit Hora",
+  "deg": "14,5°",
+  "cl": "75",
+  "casa": "Caccia al Piano",
+  "glass": "€ 7,50",
+  "bottle": "€ 41,00",
+  "takeaway": "€ 24,00"
+ },
+ {
+  "region": "Toscana",
+  "name": "Bolgheri Superiore",
+  "deg": "14,5°",
+  "cl": "75",
+  "casa": "Caccia al Piano",
+  "glass": "",
+  "bottle": "€ 120,00",
+  "takeaway": "€ 70,00"
+ },
+ {
+  "region": "Toscana",
+  "name": "Rosso di Montalcino",
+  "deg": "14°",
+  "cl": "75",
+  "casa": "Lambardi",
+  "glass": "",
+  "bottle": "€ 39,00",
+  "takeaway": "€ 25,00"
+ },
+ {
+  "region": "Toscana",
+  "name": "Brunello di Montalcino",
+  "deg": "14,5°",
+  "cl": "75",
+  "casa": "Lambardi",
+  "glass": "",
+  "bottle": "€ 95,00",
+  "takeaway": "€ 59,00"
+ },
+ {
+  "region": "Toscana",
+  "name": "Chianti classico",
+  "deg": "14°",
+  "cl": "75",
+  "casa": "Castello di Radda",
+  "glass": "€ 6,00",
+  "bottle": "€ 29,00",
+  "takeaway": "€ 17,00"
+ },
+ {
+  "region": "Toscana",
+  "name": "Grottaia",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Caccia al Piano",
+  "glass": "",
+  "bottle": "€ 24,00",
+  "takeaway": "€ 16,00"
+ },
+ {
+  "region": "Lazio",
+  "name": "Tellus",
+  "deg": "14°",
+  "cl": "75",
+  "casa": "Cotarella",
+  "glass": "",
+  "bottle": "€ 24,00",
+  "takeaway": "€ 13,00"
+ },
+ {
+  "region": "Lazio",
+  "name": "Montiano 2018",
+  "deg": "14,5°",
+  "cl": "75",
+  "casa": "Cotarella",
+  "glass": "",
+  "bottle": "€ 105,00",
+  "takeaway": "€ 55,00"
+ },
+ {
+  "region": "Abruzzo",
+  "name": "Montepulciano La Regia specula",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Orlando Pucci Ponn",
+  "glass": "",
+  "bottle": "€ 25,00",
+  "takeaway": "€ 12,00"
+ },
+ {
+  "region": "Umbria",
+  "name": "Rosso Bastardo",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Cesarini Sartori",
+  "glass": "",
+  "bottle": "€ 26,00",
+  "takeaway": "€ 13,00"
+ },
+ {
+  "region": "Umbria",
+  "name": "Benozzo",
+  "deg": "14°",
+  "cl": "75",
+  "casa": "Cesarini Sartori",
+  "glass": "",
+  "bottle": "€ 28,00",
+  "takeaway": "€ 17,00"
+ },
+ {
+  "region": "Umbria",
+  "name": "Sagrantino di Montefalco Villarode",
+  "deg": "15°",
+  "cl": "75",
+  "casa": "Cesarini Sartori",
+  "glass": "",
+  "bottle": "€ 46,00",
+  "takeaway": "€ 24,00"
+ },
+ {
+  "region": "Umbria",
+  "name": "Merlò",
+  "deg": "14°",
+  "cl": "75",
+  "casa": "Cesarini Sartori",
+  "glass": "",
+  "bottle": "€ 44,00",
+  "takeaway": "€ 23,00"
+ },
+ {
+  "region": "Puglia",
+  "name": "Primitivo Mammamè",
+  "deg": "15°",
+  "cl": "75",
+  "casa": "Mastronardi",
+  "glass": "",
+  "bottle": "€ 34,00",
+  "takeaway": "€ 19,00"
+ },
+ {
+  "region": "Puglia",
+  "name": "Primitivo",
+  "deg": "14°",
+  "cl": "75",
+  "casa": "Petrelli",
+  "glass": "",
+  "bottle": "€ 28,00",
+  "takeaway": "€ 15,00"
+ },
+ {
+  "region": "Campania",
+  "name": "Aglianico Riserva Sannio Arcano",
+  "deg": "14°",
+  "cl": "75",
+  "casa": "Terre Stregate",
+  "glass": "",
+  "bottle": "€ 49,00",
+  "takeaway": "€ 31,00"
+ },
+ {
+  "region": "Sicilia",
+  "name": "Nero d’Avola base Feud’O Rosso",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Gambino",
+  "glass": "",
+  "bottle": "€ 26,00",
+  "takeaway": "€ 14,00"
+ },
+ {
+  "region": "Sicilia",
+  "name": "Etna Rosso Superiore Tifeo",
+  "deg": "13,5°",
+  "cl": "75",
+  "casa": "Gambino",
+  "glass": "",
+  "bottle": "€ 38,00",
+  "takeaway": "€ 19,00"
+ },
+ {
+  "region": "Sicilia",
+  "name": "Nero d’Avola riserva Duvanera",
+  "deg": "14,5°",
+  "cl": "75",
+  "casa": "Gambino",
+  "glass": "",
+  "bottle": "€ 36,00",
+  "takeaway": "€ 18,00"
+ }
+]

@@ -1,0 +1,166 @@
+{
+  "name": "Pennaappbac Daily Operational Loop Scenario",
+  "description": "Make.com (Integromat) scenario for daily restaurant automation using Pennaapp skills",
+  "version": 1,
+  "trigger": {
+    "type": "schedule",
+    "cron": "0 23 * * *",
+    "timezone": "Europe/Rome"
+  },
+  "modules": [
+    {
+      "id": 1,
+      "name": "Cron Trigger Daily 23:00",
+      "type": "make/schedule",
+      "parameters": {
+        "cron": "0 23 * * *",
+        "timezone": "Europe/Rome"
+      }
+    },
+    {
+      "id": 2,
+      "name": "HTTP - Fetch POS Sales Data",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pos_api_endpoint}}/sales/daily",
+        "method": "GET",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer {{var.pos_api_token}}" }
+        ],
+        "qs": [
+          { "name": "date", "value": "{{now | formatDate('YYYY-MM-DD')}}" }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Supabase - Read Inventory Stock",
+      "type": "supabase/execute-sql",
+      "parameters": {
+        "sql": "SELECT id, code, name, macrocategory, stock_qty, min_stock_qty, purchase_price FROM articles WHERE is_active = true"
+      }
+    },
+    {
+      "id": 4,
+      "name": "HTTP - Check New DDT Photo Uploads",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/ddt/uploaded-today",
+        "method": "GET",
+        "qs": [
+          { "name": "date", "value": "{{now | formatDate('YYYY-MM-DD')}}" }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "Router - Process DDT Photos If Present",
+      "type": "make/router",
+      "routes": [
+        {
+          "condition": "{{length(4.body.ddt_files) > 0}}",
+          "target_module_id": 6
+        },
+        {
+          "condition": "{{length(4.body.ddt_files) == 0}}",
+          "target_module_id": 8
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "HTTP - Extract DDT Prices (OCR) & Update Food Cost",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/food-cost-excel/update-from-ddt",
+        "method": "POST",
+        "body": {
+          "ddt_files": "{{4.body.ddt_files}}",
+          "date": "{{now | formatDate('YYYY-MM-DD')}}",
+          "overwrite_if_same_date": true,
+          "filename_pattern": "DDT_{{now | formatDate('YYYY-MM-DD')}}.xlsx"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Supabase - Update Article Purchase & Resale Prices",
+      "type": "supabase/execute-sql",
+      "parameters": {
+        "sql": "UPDATE articles SET purchase_price = new_price, resale_price = CASE WHEN macrocategory = 'wine' THEN new_price * 3 WHEN macrocategory IN ('beverage', 'food') THEN new_price * 6 ELSE purchase_price END, updated_at = NOW() FROM json_to_recordset('{{6.body.updated_articles}}') AS x(code text, new_price numeric) WHERE articles.code = x.code"
+      }
+    },
+    {
+      "id": 8,
+      "name": "HTTP - Generate 3 Daily Menus",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/daily-menus/generate",
+        "method": "POST",
+        "body": {
+          "date": "{{addDays(now, 1) | formatDate('YYYY-MM-DD')}}",
+          "menu_types": ["macellaio", "pescatore", "chef_contadino"],
+          "available_inventory": "{{3.body}}",
+          "recalculate_food_costs": true
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "HTTP - Generate F&B Pairings & Token Budget",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/food-beverage-pairing/generate-daily",
+        "method": "POST",
+        "body": {
+          "daily_menu_id": "{{8.body.menu_id}}",
+          "vino_del_giorno_selection": "auto",
+          "token_budget_per_person": 10,
+          "max_squad_tokens": 50
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "HTTP - Push Daily Menus & Pairings to POS",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pos_api_endpoint}}/menus/daily-update",
+        "method": "POST",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer {{var.pos_api_token}}" }
+        ],
+        "body": {
+          "menus": "{{8.body.menus}}",
+          "pairings": "{{9.body.pairings}}"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "Email - Send Briefing PDF to Chef & Sala Staff",
+      "type": "email/send-email",
+      "parameters": {
+        "to": ["chef@pennaapp.com", "sala@pennaapp.com", "manager@pennaapp.com"],
+        "subject": "Pennaapp - Briefing & Menù del Giorno {{addDays(now, 1) | formatDate('DD/MM/YYYY')}}",
+        "html_body": "<h3>Menù del Giorno & Briefing Sala/Cucina</h3><p>In allegato trovate i 3 menù del giorno (Macellaio, Pescatore, Chef/Contadino) con i relativi abbinamenti F&B e le regole della Token Economy per il servizio di domani.</p>",
+        "attachments": [
+          { "filename": "Briefing_{{addDays(now, 1) | formatDate('YYYY-MM-DD')}}.pdf", "url": "{{9.body.briefing_pdf_url}}" }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "name": "Telegram / WhatsApp - Low Stock Alert to Manager",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.messaging_webhook_url}}",
+        "method": "POST",
+        "body": {
+          "recipient": "manager",
+          "message": "⚠️ <b>Pennaapp Alert Scorte Basse</b>\nI seguenti articoli sono sotto il livello di guardia:\n{{map(filter(3.body, 'stock_qty < min_stock_qty'), 'name') | join(', ')}}"
+        }
+      }
+    }
+  ]
+}

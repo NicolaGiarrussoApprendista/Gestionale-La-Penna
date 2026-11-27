@@ -1,0 +1,141 @@
+{
+  "name": "Pennaappbac Seasonal Menu Change Scenario",
+  "description": "Make.com (Integromat) scenario for automatic seasonal menu transition (Sep 1, Dec 1, Mar 1, Jun 1) with full cascade updates",
+  "version": 1,
+  "trigger": {
+    "type": "schedule",
+    "cron": "0 6 1 3,6,9,12 *",
+    "timezone": "Europe/Rome"
+  },
+  "modules": [
+    {
+      "id": 1,
+      "name": "Cron Trigger Seasonal Dates (Sep 1, Dec 1, Mar 1, Jun 1 06:00)",
+      "type": "make/schedule",
+      "parameters": {
+        "cron": "0 6 1 3,6,9,12 *",
+        "timezone": "Europe/Rome"
+      }
+    },
+    {
+      "id": 2,
+      "name": "HTTP - Determine Target Season & Year",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/menu-seasonal/determine-season",
+        "method": "POST",
+        "body": {
+          "trigger_date": "{{now | formatDate('YYYY-MM-DD')}}"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "HTTP - Archive Previous Seasonal Menu",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/menu-seasonal/archive",
+        "method": "POST",
+        "body": {
+          "old_season": "{{2.body.previous_season}}",
+          "old_year": "{{2.body.previous_year}}",
+          "archive_path": "pennaapp/menus/archived/{{2.body.previous_season}}_{{2.body.previous_year}}/"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "HTTP - Generate Complete New Seasonal Menu",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/menu-seasonal/create-full",
+        "method": "POST",
+        "body": {
+          "season": "{{2.body.target_season}}",
+          "year": "{{2.body.target_year}}",
+          "sections": [
+            "copertina",
+            "cucina",
+            "pizzeria",
+            "vini_bianchi_bollicine",
+            "vini_rossi",
+            "bar",
+            "serate",
+            "allergeni"
+          ],
+          "design_theme": "{{2.body.design_theme}}",
+          "recalculate_all_prices_from_excel": true,
+          "include_food_cost_breakdown": true
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "HTTP - Update POS System with New Seasonal Menu",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pos_api_endpoint}}/menus/seasonal-replace",
+        "method": "POST",
+        "headers": [
+          { "name": "Authorization", "value": "Bearer {{var.pos_api_token}}" }
+        ],
+        "body": {
+          "menu_id": "{{4.body.menu_id}}",
+          "effective_date": "{{now | formatDate('YYYY-MM-DD')}}",
+          "sections": "{{4.body.sections}}"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "HTTP - Regenerate Daily Menus Templates for New Season",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/daily-menus/regenerate-templates",
+        "method": "POST",
+        "body": {
+          "season": "{{2.body.target_season}}",
+          "year": "{{2.body.target_year}}",
+          "seasonal_ingredients": "{{4.body.seasonal_ingredients}}"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "HTTP - Update Wine Cellar - Featured Seasonal Wines",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.pennaapp_api}}/wine-cellar/update-seasonal-featured",
+        "method": "POST",
+        "body": {
+          "season": "{{2.body.target_season}}",
+          "year": "{{2.body.target_year}}",
+          "featured_count": 6
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Email - Seasonal Launch Announcement to All Staff",
+      "type": "email/send-email",
+      "parameters": {
+        "to": ["all-staff@pennaapp.com"],
+        "subject": "🍂 NUOVO MENÙ {{2.body.target_season | upper}} {{2.body.target_year}} ATTIVO DA OGGI!",
+        "html_body": "<h2>Cambio Stagionale: {{2.body.target_season}} {{2.body.target_year}}</h2><p>Il nuovo menù stagionale è attivo da oggi su tutti i canali.</p><p><b>Sezioni aggiornate:</b> Copertina, Cucina, Pizzeria, Vini Bianchi & Bollicine, Vini Rossi, Bar, Serate, Allergeni.</p><p>Accedi alla dashboard per visualizzare PDF, costi aggiornati, e schede tecniche.</p><p>Il briefing di oggi alle 19:30 coprirà i nuovi piatti e gli abbinamenti F&B.</p>"
+      }
+    },
+    {
+      "id": 9,
+      "name": "Telegram/WhatsApp - Quick Alert to Manager & Chef",
+      "type": "http/make-request",
+      "parameters": {
+        "url": "{{var.messaging_webhook_url}}",
+        "method": "POST",
+        "body": {
+          "recipients": ["manager", "chef"],
+          "message": "🚀 <b>CAMBIO STAGIONALE COMPLETATO</b>\nNuovo menù {{2.body.target_season}} {{2.body.target_year}} attivo su POS e digital.\nPDF scaricabili in dashboard.\nBriefing 19:30 per nuovi piatti/abbinamenti."
+        }
+      }
+    }
+  ]
+}
