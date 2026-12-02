@@ -52,6 +52,10 @@ Crea una nuova skill come file `SKILL.md` dentro la cartella delle skill del pro
 5. **Verifica e riepiloga.** Rileggi il file creato, controlla che il frontmatter sia valido
    e comunica all'utente il percorso e una sintesi di cosa fa la skill.
 
+6. **Passa il controllo di ammissione.** Esegui `python .agents/skills/controllo-qualita/misura_skill.py`
+   e verifica i criteri K1-K6 di `.agents/skills/controllo-qualita/SKILL.md`. Se la skill passa,
+   aggiungi una riga a `.agents/skills/INDICE.md`; se no, correggila prima di usarla.
+
 ## Linee guida di scrittura
 
 - La `description` è ciò che decide l'attivazione: deve dire sia *cosa fa* sia *quando usarla*,

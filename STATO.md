@@ -2,7 +2,7 @@
 
 Aggiornato il: 2026-11-26
 
-Questo è il file canonicale di memoria del progetto. Il vecchio template resta in `ipotesi prima Pennappback/STATO.md`; da ora si aggiorna **qui** a ogni sessione.
+Questo è il file canonicale di memoria del progetto. Il vecchio template è archiviato in `_archivio/STATO-vecchio-template.md`; da ora si aggiorna **qui** a ogni sessione.
 
 ## Oggi
 
@@ -12,6 +12,13 @@ Questo è il file canonicale di memoria del progetto. Il vecchio template resta 
 - **Risolto**: bug pre-esistente di `restaurant_settings` — colonne rinominate ai nomi attesi dall'app e `get_public_config()` verificato (`Pennapp`, `notification_email` `drivenikgiarru@gmail.com`, 40 coperti, slot 30 min, chiuso il lunedì, orari 12:00-14:30 e 19:00-22:30)
 - **Verifica numerica**: Chianti 15,50 € (settore V) → Osteria 46,50 € · Enoteca 31,00 € · Glovo 34,88 € · trasferimento 16,28 € · botéga 23,25 € · ricarico enoteca 6,05 € — **verificato su Supabase**
 - **Ispezione**: nessun nuovo advisory di sicurezza; restano 7+7 warning pre-esistenti su funzioni `security definer` e la protezione password disattivata
+- **Automazione**: creato/aggiornato il nodo Supabase nello scenario Make giornaliero (`pennaappbac-make-scenario-daily.json`): prezzi da ultima fattura, giacenza da `movimenti_scorte`, DDT solo movimento di scorta; ID e riferimenti verificati
+
+## Riordino del 2026-12-02
+
+- Skill: 5 attive in `.agents/skills/` (vedi `INDICE.md`), 30 file archiviati in `_archivio/` con motivo misurato (D12).
+- `GUIDA-software-gestionale.md` spostata in radice e corretta su D03/D07; `.gitignore` in radice; intestazione di `schema-magazzino.sql` aggiornata (applicato).
+- Controllo: `python .agents/skills/controllo-qualita/misura_skill.py` → 0 violazioni su 5.
 
 ## Prossimo passo (una riga sola)
 
@@ -57,7 +64,7 @@ Prossimo passo: importare archivio articoli e fatture PDF, verificando T5–T14 
 
 ## Moduli completati
 
-- [ ] Fase 0 — cantiere e `.agents/skills` (documenti pronti, cartella skill non ancora creata)
+- [✔] Fase 0 — cantiere e `.agents/skills` (2026-12-02, D12: 5 skill attive, resto in `_archivio/`)
 - [✔] Fase 1 — database e funzioni di calcolo (migrazione applicata, T1/T2/T3/T12 passati)
 - [ ] Fase 2 — magazzino e bolle (schema pronto; mancano import archivio, lettura PDF e interfaccia)
 - [ ] Fase 3 — motore food cost

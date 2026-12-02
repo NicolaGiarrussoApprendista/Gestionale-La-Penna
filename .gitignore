@@ -1,0 +1,14 @@
+# File generati: non si versionano
+__pycache__/
+*.pyc
+node_modules/
+dist/
+# File di blocco di Office
+~$*
+# Segreti
+.env
+.env.local
+# Documenti riservati: restano solo in locale (repository pubblico)
+Proposta SIET*.pdf
+pennaapp-console.html
+pennaapp-stato-visuale.html

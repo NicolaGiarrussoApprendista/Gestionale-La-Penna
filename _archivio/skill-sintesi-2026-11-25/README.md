@@ -4,9 +4,9 @@ Riformulazione integrata dei 15 file `*.skill.md` secondo lo standard definito i
 
 Ogni skill è in `<nome>/SKILL.md` con frontmatter (`name`, `description`), introduzione, `## Procedura`, `## Regole` e `## Esempi`. Tutte le funzioni dei file originali sono state conservate; ogni file resta sotto le 150 righe.
 
-👉 **Da qui si parte per costruire il gestionale:** [GUIDA-software-gestionale.md](GUIDA-software-gestionale.md) — architettura, modello dati, regole, 8 fasi operative, prompt per l'AI e checklist di accettazione. La [sezione 10](GUIDA-software-gestionale.md#10-lavorare-insieme-con-30-minuti-al-giorno) spiega come collaborare con soli 30 minuti al giorno.
+👉 **Da qui si parte per costruire il gestionale:** [GUIDA-software-gestionale.md](../../GUIDA-software-gestionale.md) — architettura, modello dati, regole, 8 fasi operative, prompt per l'AI e checklist di accettazione. La [sezione 10](../../GUIDA-software-gestionale.md#10-lavorare-insieme-con-30-minuti-al-giorno) spiega come collaborare con soli 30 minuti al giorno.
 
-👉 **Tiene il filo dei giorni:** [STATO.md](STATO.md) — decisioni, scaletta del giorno, prossimo passo e moduli completati. Aggiornarlo è la prima cosa da fare ogni volta.
+👉 **Tiene il filo dei giorni:** [STATO.md](../../STATO.md) — decisioni, scaletta del giorno, prossimo passo e moduli completati. Aggiornarlo è la prima cosa da fare ogni volta.
 
 | Skill | Funzione principale |
 |---|---|

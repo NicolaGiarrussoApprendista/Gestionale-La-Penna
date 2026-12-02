@@ -1,6 +1,6 @@
 -- ============================================================
---  Pennaapp · Fase 1-2 — Magazzino e prezzi (PROPOSTA)
---  Stato: da approvare in DECISIONI.md prima dell'esecuzione.
+--  Pennaapp · Fase 1-2 — Magazzino e prezzi
+--  Stato: APPLICATO al progetto Supabase il 2026-11-26 (D10).
 --  Progetto Supabase: Pennapp (twidnymuuavqkworqcix).
 --  Idempotente: può essere rilanciato senza perdere dati.
 --  Regole: D01 tenant_id ovunque · D03 ultima fattura vince ·

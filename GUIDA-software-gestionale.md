@@ -1,5 +1,7 @@
 # Guida operativa: dal nostro archivio di skill al software gestionale Pennaapp
 
+> **Aggiornata il 2026-12-02 (D12).** Le skill attive sono 5 e stanno in `.agents/skills/` (vedi `INDICE.md`); le altre sono archiviate in `_archivio/` e si riaprono alla loro fase. Dove questa guida e `DECISIONI.md` non coincidono, vale `DECISIONI.md`.
+
 Questo file spiega **esattamente come procedere** per trasformare le 15 skill che abbiamo creato in un software gestionale funzionante.
 
 L'idea chiave è semplice:
@@ -13,21 +15,21 @@ L'idea chiave è semplice:
 
 | Skill | Diventa nel software |
 |---|---|
-| [pennaappbac-restaurant-suite](pennaappbac-restaurant-suite/SKILL.md) | Il "nesso" che orchestra gli altri moduli |
-| [inventory-procurement](inventory-procurement/SKILL.md) | Magazzino, articoli, barcode, bolle/DDT, fornitori |
-| [pennaappbac-food-cost-excel](pennaappbac-food-cost-excel/SKILL.md) | Import DDT da Excel/foto, aggiornamento prezzi, storico |
-| [food-cost-calculator](food-cost-calculator/SKILL.md) | Motore costi: ricette, semilavorati, porzione, kg |
-| [menu-manager](menu-manager/SKILL.md) | Menù stagionali, carte du jour, prezzi di vendita |
-| [pennaappbac-menu-seasonal](pennaappbac-menu-seasonal/SKILL.md) | Generazione menù stampabile PDF + digitale |
-| [pennaappbac-daily-menus](pennaappbac-daily-menus/SKILL.md) | Carte du Jour automatiche con rotazione 7 giorni |
-| [pennaappbac-event-menus](pennaappbac-event-menus/SKILL.md) | Menù e preventivi per eventi/catering |
-| [production-processes](production-processes/SKILL.md) | Esecuzione ricette, porzioni, scarti, flusso ordini |
-| [marketing-sales](marketing-sales/SKILL.md) | Campagne, buoni, clienti, fedeltà, ROI |
-| [finance-investments](finance-investments/SKILL.md) | Budget, cassa, P&L, investimenti, marginalità |
-| [pennaappbac-hr-back](pennaappbac-hr-back/SKILL.md) | Previsioni incassi, turni 33%/36%, anagrafica |
-| [team-operations](team-operations/SKILL.md) | Presenze, metriche, formazione, igiene |
-| [pennaappbac-food-beverage-pairing](pennaappbac-food-beverage-pairing/SKILL.md) | Abbinamenti, vino del giorno, token, briefing |
-| [pennaappbac-wineback](pennaappbac-wineback/SKILL.md) | Carta vini digitale, wizard 5 domande, QR cliente |
+| [pennaappbac-restaurant-suite](_archivio/skill-sintesi-2026-11-25/pennaappbac-restaurant-suite/SKILL.md) | Il "nesso" che orchestra gli altri moduli |
+| [inventory-procurement → magazzino-prezzi](.agents/skills/magazzino-prezzi/SKILL.md) | Magazzino, articoli, barcode, bolle/DDT, fornitori |
+| [pennaappbac-food-cost-excel → magazzino-prezzi](.agents/skills/magazzino-prezzi/SKILL.md) | Import DDT da Excel/foto, aggiornamento prezzi, storico |
+| [food-cost-calculator](.agents/skills/food-cost-calculator/SKILL.md) | Motore costi: ricette, semilavorati, porzione, kg |
+| [menu-manager](_archivio/skill-sintesi-2026-11-25/menu-manager/SKILL.md) | Menù stagionali, carte du jour, prezzi di vendita |
+| [pennaappbac-menu-seasonal](_archivio/skill-sintesi-2026-11-25/pennaappbac-menu-seasonal/SKILL.md) | Generazione menù stampabile PDF + digitale |
+| [pennaappbac-daily-menus](_archivio/skill-sintesi-2026-11-25/pennaappbac-daily-menus/SKILL.md) | Carte du Jour automatiche con rotazione 7 giorni |
+| [pennaappbac-event-menus](_archivio/skill-sintesi-2026-11-25/pennaappbac-event-menus/SKILL.md) | Menù e preventivi per eventi/catering |
+| [production-processes](_archivio/skill-sintesi-2026-11-25/production-processes/SKILL.md) | Esecuzione ricette, porzioni, scarti, flusso ordini |
+| [marketing-sales](_archivio/skill-sintesi-2026-11-25/marketing-sales/SKILL.md) | Campagne, buoni, clienti, fedeltà, ROI |
+| [finance-investments](_archivio/skill-sintesi-2026-11-25/finance-investments/SKILL.md) | Budget, cassa, P&L, investimenti, marginalità |
+| [pennaappbac-hr-back](_archivio/skill-sintesi-2026-11-25/pennaappbac-hr-back/SKILL.md) | Previsioni incassi, turni 33%/36%, anagrafica |
+| [team-operations](_archivio/skill-sintesi-2026-11-25/team-operations/SKILL.md) | Presenze, metriche, formazione, igiene |
+| [pennaappbac-food-beverage-pairing](_archivio/skill-sintesi-2026-11-25/pennaappbac-food-beverage-pairing/SKILL.md) | Abbinamenti, vino del giorno, token, briefing |
+| [pennaappbac-wineback](_archivio/skill-sintesi-2026-11-25/pennaappbac-wineback/SKILL.md) | Carta vini digitale, wizard 5 domande, QR cliente |
 
 Regola pratica: **una skill = un compito = un modulo**. Non mischiare due compiti nello stesso modulo.
 
@@ -71,7 +73,7 @@ Componenti comuni a entrambe:
 Flusso dei dati da tenere sempre in mente:
 
 ```text
-DDT / OCR → Articoli → Prezzi (×3 / ×6) → Ricette → Food cost
+Fattura → Articoli → Prezzi (LEGENDA, D07) → Ricette → Food cost
    → Menù → POS / Ordini → Produzione → Scorte
    → Finanza + Marketing + Team
 
@@ -128,9 +130,9 @@ Indici importanti: `by_tipologia`, `by_fermo_mosso`, `by_abbinamento`, `by_vitig
 Queste vanno messe nel codice, non solo nel README:
 
 - Tutti i prezzi sono in **EUR**; le date in formato **ISO** (`2026-11-23`).
-- Moltiplicatori di rivendita: **wine ×3, beverage ×6, food ×6**. Altre categorie non sono rivendibili.
-- Il prezzo corrente è sempre **quello della bolla più recente**; se una bolla ha più prezzi, vale l'ultimo listato.
-- Sovrascrittura DDT dello stesso giorno: **backup automatico** in `storico_DDT_YYYY-MM-DD_ore_minuti.xlsx`, poi sovrascrittura; l'ultima bolla caricata vince.
+- Ricarichi dalla **LEGENDA** per settore (V, A, B, C, P), con Osteria ×3, Glovo ×2,25, Enoteca ×2 solo per il vino (D07; formule in `DECISIONI.md`).
+- Il prezzo corrente è il prezzo listino dell'**ultima fattura** (D03). Il DDT muove solo la giacenza.
+- Ogni cambio di prezzo lascia una riga in `prezzi_storico` con la fattura di origine (sostituisce i backup `storico_DDT_*.xlsx`).
 - Barcode **univoci e scansionabili**; la scansione **riduce le scorte**.
 - Ogni ricetta ha `tipo` = `semilavorato` oppure `articolo`. Se manca la ricetta di un ingrediente, segnalalo e trattalo come `articolo` in proporzione.
 - Ogni modifica di ricetta crea una **nuova versione**.
@@ -148,7 +150,7 @@ Queste vanno messe nel codice, non solo nel README:
 
 ### Fase 0 — Prepara il cantiere
 
-Dal terminale, nella cartella `configura mazzino`:
+**Fatta il 2026-12-02 (D12).** Non copiare più le skill in blocco: le attive sono già in `.agents\skills`. Comandi originali, solo per memoria:
 
 ```powershell
 New-Item -ItemType Directory -Force ".agents\skills"
@@ -172,7 +174,7 @@ Regola: modifichi **una skill alla volta** e solo dopo averla letta per intero.
 
 **Cosa fare**: crea le tabelle del paragrafo 4 con migrazioni; aggiungi tre funzioni pure (senza effetti collaterali):
 
-1. `calcola_prezzo_rivendita(prezzo_acquisto, macrocategoria)` → applica ×3/×6.
+1. `calcola_prezzi(settore, costo, %trasferimento, %vendita)` → tutte le derivate della LEGENDA (fatto, D10).
 2. `calcola_costo_ricetta(ricetta_id, versione)` → somma ingredienti e restituisce totale, costo/porzione, costo/kg.
 3. `calcola_incidenza_personale(costo_totale, ricavi)` → percentuale.
 
@@ -188,13 +190,13 @@ Regola: modifichi **una skill alla volta** e solo dopo averla letta per intero.
 1. Schermata articoli con i campi di `articoli`.
 2. Scanner barcode: identifica articolo, riduce scorta, aggiorna disponibilità.
 3. Upload foto DDT → adapter OCR → righe bozza modificabili.
-4. Conferma bolla → aggiorna `prezzo_acquisto`, ricalcola `prezzo_rivendita`, aggiorna ricette collegate.
+4. Conferma fattura → `prezzo_da_ultima_fattura()` aggiorna il costo e ricalcola le derivate; la bolla/DDT registra solo il movimento di giacenza (D03).
 5. Alert scorte basse e suggerimenti riordino.
 6. Report acquisti per fornitore/articolo/periodo.
 
 **Skill da leggere**: `inventory-procurement`, `pennaappbac-food-cost-excel`.
 
-**Verifica**: foto bolla con 6 Chianti a 15,50 € → prezzo acquisto 15,50 €, rivendita 46,50 €, file `DDT_2026-11-23.xlsx` con i 4 fogli previsti.
+**Verifica**: test T5-T14 di `TEST-magazzino.md` (es. fattura con Chianti a 15,50 € → Osteria 46,50 €).
 
 ---
 
@@ -324,7 +326,7 @@ Regole d'oro quando lavori con l'AI:
 ## 8. Checklist di accettazione
 
 - [ ] Articolo WINE001 a 15,50 € → rivendita 46,50 €.
-- [ ] Articolo FOOD a 12,00 €/kg → rivendita 72,00 €/kg.
+- [✔] Articolo settore A a 12,00 € → botéga 21,00 € (T2; la vecchia verifica 72,00 € è superata da D07).
 - [ ] Bolla con più prezzi → prevale l'ultimo listato.
 - [ ] DDT sovrascritto lo stesso giorno → backup in `storico`.
 - [ ] Scansione barcode → scorta ridotta di 1.
@@ -343,8 +345,8 @@ Regole d'oro quando lavori con l'AI:
 
 ## 9. Il primo passo concreto (quando riprendiamo)
 
-1. Apri il terminale in `configura mazzino`.
-2. Esegui i comandi della **Fase 0**.
+1. Apri il terminale in `configura SOFTWARE pennapp magazzino`.
+2. La Fase 0 è fatta: parti dal "Prossimo passo" di `STATO.md`.
 3. Poi chiedimi: *"Implementa la Fase 1: schema database e tre funzioni di calcolo, con i test della sezione 8"*.
 
 Da lì il progetto è avviato: ogni fase successiva aggiunge un modulo senza rompere i precedenti.

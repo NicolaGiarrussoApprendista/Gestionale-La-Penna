@@ -2,7 +2,7 @@
 
 Registro unico e canonico. Ogni scelta è scritta qui con data; se una skill o un vecchio file dice qualcosa di diverso, **vale questo file** e il vecchio file va aggiornato.
 
-Aggiornato il: 2026-11-26
+Aggiornato il: 2026-12-02
 
 ## Decisioni prese
 
@@ -19,6 +19,7 @@ Aggiornato il: 2026-11-26
 | D09 | 2026-11-26 | Token economy e costo personale: da decidere in sessione | Risposta 9 | Valori 20/50/60 e 33%/36% restano **aperti**, non assunti |
 | D10 | 2026-11-26 | Migrazione Fase 1 applicata al progetto Supabase `Pennapp` | Approvazione esplicita | 8 tabelle, LEGENDA, funzioni, RLS, indici; T1/T2/T3/T12 verificati |
 | D11 | 2026-11-26 | Correggere `restaurant_settings` con `RENAME COLUMN` | Approvazione "Sì, correggi con RENAME" | Nomi canonicali ripristinati; `get_public_config()` verificato |
+| D12 | 2026-12-02 | Skill attive solo se passano K1-K6 (necessarie ora, coerenti, non ridondanti, verificabili, ancorate, ≤150 righe) | Richiesta "tieni le skill necessarie a un ambiente pulito" | 5 attive in `.agents/skills/` (sessione-di-lavoro, controllo-qualita, create-skill, magazzino-prezzi, food-cost-calculator); le 15 originali e le 15 sintesi in `_archivio/`; misura ripetibile con `misura_skill.py`; Fase 0 chiusa |
 
 ## Conflitti risolti
 
@@ -26,7 +27,7 @@ Aggiornato il: 2026-11-26
 |---|---|---|
 | Fonte del prezzo | Skill: "bolla più recente" · Strumento: "ultima fattura" | **Ultima fattura listino** (D03). Il DDT non tocca i prezzi. |
 | Moltiplicatori | Skill: wine ×3, beverage ×6, food ×6 · Strumento: Osteria ×3, Enoteca ×2, Glovo ×2.25, ricarichi da `LEGENDA` | **Formule della `LEGENDA`** (D07). La verifica `12,00 €/kg → 72,00 €/kg` della guida è superata: con settore A il valore vendita botéga è `12,00 × 1,75 = 21,00 €`. |
-| Numero di skill | Manifest: 14 · Guida e cartella: 15 (`wineback` manca dal manifest) | **15 skill**; `wineback` va aggiunto al manifest |
+| Numero di skill | Manifest: 14 · Guida e cartella: 15 · Due serie diverse (complete e sintesi) | **5 skill attive** in `.agents/skills/INDICE.md` (D12). Manifest e master overview archiviati |
 | Pilastri | `MEMORY.md`: 9 · Master overview: 8 | **9 pilastri**; l'ottavo elenco del master overview è un riepilogo, non la lista completa |
 | Nomi del progetto | `Pennapp`, `Pennaappbac`, `elabora fatture`, prototipo e-commerce | Un solo gestionale **Pennaapp**; gli altri diventano moduli o prototipi archiviati |
 | Nomi delle colonne di `restaurant_settings` | Valori usati come nomi: `Osteria dal Penna`, `3463718917`, `nikgiarru@gmail.com`, `drivenikgiarru3@gmail.com`, `10`, `Lunedi` | Nomi canonicali `restaurant_name`, `phone`, `address`, `notification_email`, `max_covers_per_service`, `closed_days` (D11) |
@@ -67,7 +68,7 @@ Verifica numerica: Chianti a 15,50 €, settore V → Osteria 46,50 €, Enoteca
 - Costo personale target: 33% (soluzione A) o 36% (soluzione B)?
 - Arrotondamento a 2 decimali: confermato? (`calcola_prezzi` usa `round(x, 2)`)
 - Ruoli DB: `owner`/`staff` oggi; quando passare ad `admin`/`cucina`/`sala`/`bar`/`contabilità`?
-- Dove vive il repository canonico: cartella attuale o nuova `app/` con `.agents/skills` come da Fase 0?
+- Repository canonico: le skill vivono ora in `.agents/skills` della cartella attuale (D12). Resta da decidere se il codice del gestionale nasce in una nuova `app/` o dentro `Pennapp/`.
 - Quale POS: serve nome e documentazione API per l'adapter (D04 è solo "con API").
 
 ## Problemi trovati durante l'ispezione di Supabase
