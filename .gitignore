@@ -12,3 +12,9 @@ dist/
 Proposta SIET*.pdf
 pennaapp-console.html
 pennaapp-stato-visuale.html
+
+# Progetto PennAssist: documenti riservati, solo in locale
+Pennassist/
+
+# Copia scaricata da GitHub (zip di master): doppione del progetto, non va nel repository
+Gestionale-La-Penna-master/

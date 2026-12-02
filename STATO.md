@@ -1,6 +1,6 @@
 # STATO — Pennaapp gestionale
 
-Aggiornato il: 2026-11-26
+Aggiornato il: 2026-12-02
 
 Questo è il file canonicale di memoria del progetto. Il vecchio template è archiviato in `_archivio/STATO-vecchio-template.md`; da ora si aggiorna **qui** a ogni sessione.
 
@@ -20,9 +20,19 @@ Questo è il file canonicale di memoria del progetto. Il vecchio template è arc
 - `GUIDA-software-gestionale.md` spostata in radice e corretta su D03/D07; `.gitignore` in radice; intestazione di `schema-magazzino.sql` aggiornata (applicato).
 - Controllo: `python .agents/skills/controllo-qualita/misura_skill.py` → 0 violazioni su 5.
 
+## Algoritmo generale (dal 2026-12-02, D13)
+
+- Passo 1: motore prezzi con regole come configurazione. Identico a `calcola_prezzi` su 3000 costi e provato anche su valute e imposte di altri paesi.
+- Passo 1.1: D14, prezzi in carta ai 50 centesimi per eccesso (Glovo Chianti 35,00 €).
+- Passo 2: costo dell'articolo dalle fatture con storico eventi. T5-T10 passano nel modello, sul database restano da fare.
+- 35 prove OK. Trovati 4 difetti (A1-A4) nella funzione del database.
+- Correzione D15 **applicata su Supabase** il 2026-12-02: D14 e A1-A4 sono attivi sul database; T4, T5, T6, T7 e T10 passano sul database.
+- Avvisi di Supabase: `v_orders_today` (ERROR) e `set_updated_at` corretti con D16. Con D17 gli avvisi sulle funzioni SECURITY DEFINER scendono da 7+7 a 4+5: quelli rimasti sono funzioni che il sito deve poter usare. Resta da attivare la protezione delle password trapelate, dal pannello Auth di Supabase.
+- Dettagli in `algoritmo/REGISTRO.md`.
+
 ## Prossimo passo (una riga sola)
 
-Importare l'archivio articoli e le fatture PDF nel nuovo schema e verificare i test T5–T14, con ritmo di 30 minuti/giorno.
+Algoritmo passo 3: dal documento all'articolo (impronta anti-doppione, unità e conversioni, coda «da verificare»).
 
 ## Scaletta del giorno
 

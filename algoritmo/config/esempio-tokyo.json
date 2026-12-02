@@ -1,0 +1,25 @@
+{
+  "tenant": "esempio-tokyo",
+  "nome": "Locale inventato a Tokyo — solo per provare l'algoritmo",
+  "valuta": "JPY",
+  "decimali": 0,
+  "imposte": { "aliquota": 10, "prezzi_con_imposta": true },
+  "versioni": [
+    {
+      "valida_dal": "2026-01-01",
+      "fonte": "Esempio: yen senza decimali, imposta 10% al tavolo e 8% da asporto, prezzi a multipli di 10",
+      "settori": {
+        "cibo":   { "nome": "Cibo",    "param": { "margine": "70" } },
+        "bevande": { "nome": "Bevande", "param": { "margine": "78" } }
+      },
+      "uscite": [
+        { "id": "prezzo_sala", "base": "costo",
+          "passi": [ { "op": "margine", "param": "margine" }, { "op": "imposta" } ],
+          "arrotonda": { "passo": "10", "modo": "su" } },
+        { "id": "prezzo_asporto", "settori": ["cibo"], "base": "costo",
+          "passi": [ { "op": "margine", "param": "margine" }, { "op": "imposta", "valore": "8" } ],
+          "arrotonda": { "passo": "10", "modo": "su" } }
+      ]
+    }
+  ]
+}
