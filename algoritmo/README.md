@@ -57,3 +57,22 @@ Il codice fa sempre le stesse operazioni. Tutto ciò che cambia da un locale all
 | `REGISTRO.md` | Diario dei passi: cosa è cambiato, perché, come è stato verificato |
 
 Il codice Python è il **modello di riferimento**: definisce i numeri giusti. La funzione SQL su Supabase deve dare gli stessi numeri; quando le regole diventano tabelle, i test di qui diventano i test del database.
+
+## Confronto con il database (2026-12-03)
+
+Sul database il costo e i prezzi non li calcola più una funzione sola. Li calcolano dei trigger, introdotti dalla migrazione `gestionale_20261127`: il flusso è descritto in testa a `../schema-magazzino.sql`. Su questi casi il modello e il database danno lo stesso risultato:
+
+| Caso | Modello | Database |
+|---|---|---|
+| Ultima fattura vince, omaggi a 0 ignorati, note di credito ignorate | `costo_articolo` | `prezzo_da_ultima_fattura` + `fatture_righe_prezzo` |
+| Fattura cancellata: torna la precedente | si ricalcola dalle righe rimaste | `fatture_prima_di_cancellare` |
+| Data di una fattura cambiata | si ricalcola dalle righe | `fatture_data_cambiata` |
+| Storico solo se il costo cambia | `storico_costi` | `articoli_storico` |
+
+Le tre divergenze trovate il 2026-12-03 sono state decise dall'utente (D19):
+
+1. **Prezzi nello storico → 1a, regole alla data della fattura.** È il comportamento del modello. Il database lo adotta dal 2026-12-03 (migrazione `storico_prezzi_alla_data_fattura`, applicata e verificata). I prezzi correnti dell'articolo restano invece calcolati con le regole di oggi.
+2. **Unica fattura cancellata → 2b, torna il costo di prima.** Il modello ora accetta `costo_manuale`, cioè il costo scritto a mano sull'articolo: vale solo se non c'è nessuna fattura, come il `valore_precedente` del database. Senza fatture e senza costo manuale il calcolo resta fermo (T7).
+3. **Articolo di un altro locale → 3b, righe ignorate.** Il modello non si ferma più a ogni riga estranea: la scarta, come il filtro sul locale del database. Se per il locale non resta nessuna fattura, l'errore è lo stesso del database («nessuna fattura»).
+
+Limite noto: il database non conosce ancora la data di inizio della LEGENDA (21-01-2026). Per le fatture precedenti il modello lascia i prezzi vuoti, mentre il database li calcola. Arriva con il passo 8.

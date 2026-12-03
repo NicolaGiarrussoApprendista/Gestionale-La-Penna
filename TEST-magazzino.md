@@ -32,6 +32,7 @@ Stato: `[ ]` da fare · `[✔]` passato · `[✘]` fallito
 - [ ] **T9 — Isolamento**: due ristoranti con lo stesso codice articolo `WINE001` e prezzi diversi (15,50 € e 20,00 €).
   L'utente del primo tenant vede solo 15,50 € → Osteria 46,50 €.
 - [✔] **T10 — Cross-tenant negato** (Supabase 2026-12-02: errore esplicito; il trigger A3 rifiuta anche le righe di fattura miste): la funzione `prezzo_da_ultima_fattura()` chiamata con il tenant A su un articolo del tenant B non aggiorna nulla.
+  Dal 2026-12-02 sera (migrazione esterna `gestionale_20261127`) l'errore è «Nessuna fattura trovata» invece di quello sul locale; nulla cambia. Le righe miste restano rifiutate da due trigger. Nel modello (risposta 3b, 2026-12-03) le righe di un altro locale sono ignorate, con lo stesso risultato.
 - [ ] **T11 — LEGENDA per tenant**: se il tenant B ha ricarico vendita 60 per il settore V, il suo Chianti a 15,50 € ha botéga `24,80`, non `23,25`.
 
 ## Import da archivio reale

@@ -1,6 +1,6 @@
 # STATO — Pennaapp gestionale
 
-Aggiornato il: 2026-12-02
+Aggiornato il: 2026-12-03
 
 Questo è il file canonicale di memoria del progetto. Il vecchio template è archiviato in `_archivio/STATO-vecchio-template.md`; da ora si aggiorna **qui** a ogni sessione.
 
@@ -28,6 +28,8 @@ Questo è il file canonicale di memoria del progetto. Il vecchio template è arc
 - 35 prove OK. Trovati 4 difetti (A1-A4) nella funzione del database.
 - Correzione D15 **applicata su Supabase** il 2026-12-02: D14 e A1-A4 sono attivi sul database; T4, T5, T6, T7 e T10 passano sul database.
 - Avvisi di Supabase: `v_orders_today` (ERROR) e `set_updated_at` corretti con D16. Con D17 gli avvisi sulle funzioni SECURITY DEFINER scendono da 7+7 a 4+5: quelli rimasti sono funzioni che il sito deve poter usare. Resta da attivare la protezione delle password trapelate, dal pannello Auth di Supabase.
+- 2026-12-03, D18: risposte 1b (ricarico sul prezzo esatto), 21-1 (LEGENDA dal 21-01-2026), 3b (nota di credito solo scorte). Modello aggiornato, 37 prove OK; migrazione `migrazione-2026-12-03-risposte-1b-3b.sql` **applicata e verificata su Supabase**.
+- Trovate 10 migrazioni applicate il 2026-12-02 sera che non sono in questa cartella (gestionale, sito, sala, mobile, Pennassist, semi dei locali e delle pizze). Hanno cambiato il flusso dei prezzi (trigger) e portato gli avvisi Supabase a 10+22. `schema-magazzino.sql` **riallineato** il 2026-12-03 (fotografia del database); divergenze decise con D19 (1a, 2b, 3b): modello aggiornato, 40 prove OK; migrazione `migrazione-2026-12-03-storico-alla-data-fattura.sql` **applicata e verificata su Supabase**.
 - Dettagli in `algoritmo/REGISTRO.md`.
 
 ## Prossimo passo (una riga sola)

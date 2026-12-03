@@ -7,8 +7,8 @@
   "costo": { "politica": "ultima_fattura", "decimali": 4, "prezzo_zero": "ignora" },
   "versioni": [
     {
-      "valida_dal": "2026-11-26",
-      "fonte": "Foglio LEGENDA di Archivio Articoli + ricalcolaDerivate() di aggiorna-prezzi.js (D07). Identica a public.calcola_prezzi su Supabase",
+      "valida_dal": "2026-01-21",
+      "fonte": "LEGENDA in uso dal 21-01-2026 (risposta utente 2026-12-03). Foglio LEGENDA di Archivio Articoli + ricalcolaDerivate() di aggiorna-prezzi.js (D07). Identica a public.calcola_prezzi su Supabase",
       "settori": {
         "V": { "nome": "Vino",        "codici": [0, 999],     "param": { "trasferimento": "5", "vendita": "50" } },
         "B": { "nome": "Bar",         "codici": [1000, 1999], "param": { "trasferimento": "5", "vendita": "75" } },
@@ -29,7 +29,7 @@
     },
     {
       "valida_dal": "2026-12-02",
-      "fonte": "D14: prezzi in carta (Osteria, Glovo, Enoteca) arrotondati ai 50 centesimi per eccesso; ricarico enoteca sul prezzo in carta arrotondato. A1: valore unitario (costo) a 4 decimali",
+      "fonte": "D14: prezzi in carta (Osteria, Glovo, Enoteca) arrotondati ai 50 centesimi per eccesso; ricarico enoteca sul prezzo enoteca esatto, non arrotondato (risposta 1b, 2026-12-03). A1: valore unitario (costo) a 4 decimali",
       "settori": {
         "V": { "nome": "Vino",        "codici": [0, 999],     "param": { "trasferimento": "5", "vendita": "50" } },
         "B": { "nome": "Bar",         "codici": [1000, 1999], "param": { "trasferimento": "5", "vendita": "75" } },
@@ -47,7 +47,7 @@
           "arrotonda": { "passo": "0.50", "modo": "su" } },
         { "id": "prezzo_enoteca",    "settori": ["V"], "base": "costo", "passi": [ { "op": "moltiplica", "valore": "2" } ],
           "arrotonda": { "passo": "0.50", "modo": "su" } },
-        { "id": "ricarico_enoteca",  "settori": ["V"], "base": "prezzo_enoteca", "base_arrotondata": true,
+        { "id": "ricarico_enoteca",  "settori": ["V"], "base": "prezzo_enoteca",
           "passi": [ { "op": "percento", "valore": "25" }, { "op": "togli_percento", "valore": "22" } ] }
       ]
     }
