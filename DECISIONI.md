@@ -20,6 +20,11 @@ Aggiornato il: 2026-12-02
 | D10 | 2026-11-26 | Migrazione Fase 1 applicata al progetto Supabase `Pennapp` | Approvazione esplicita | 8 tabelle, LEGENDA, funzioni, RLS, indici; T1/T2/T3/T12 verificati |
 | D11 | 2026-11-26 | Correggere `restaurant_settings` con `RENAME COLUMN` | Approvazione "Sì, correggi con RENAME" | Nomi canonicali ripristinati; `get_public_config()` verificato |
 | D12 | 2026-12-02 | Skill attive solo se passano K1-K6 (necessarie ora, coerenti, non ridondanti, verificabili, ancorate, ≤150 righe) | Richiesta "tieni le skill necessarie a un ambiente pulito" | 5 attive in `.agents/skills/` (sessione-di-lavoro, controllo-qualita, create-skill, magazzino-prezzi, food-cost-calculator); le 15 originali e le 15 sintesi in `_archivio/`; misura ripetibile con `misura_skill.py`; Fase 0 chiusa |
+| D13 | 2026-12-02 | Algoritmo generale in `algoritmo/`, un passo per volta: regole di prezzo come configurazione con data di validità, codice Python come modello di riferimento verificato contro la funzione SQL | Richiesta "costruisci un algoritmo lungimirante e applicabile a tutte le possibilità", con delega su tempi e modi | Diario in `algoritmo/REGISTRO.md`; passo 1 (motore prezzi) verificato con 15 prove; le regole passeranno in tabelle Supabase al passo 8. Posizione della cartella provvisoria finché non si decide dove nasce il codice (`app/` o `Pennapp/`) |
+| D14 | 2026-12-02 | Prezzi in carta (Osteria, Glovo, Enoteca) arrotondati **ai 50 centesimi per eccesso**; gli altri valori al centesimo | Risposta "b" alla domanda sull'arrotondamento da menù | Chianti 15,50 €: Glovo 34,88 → **35,00 €**; Osteria 46,50 e Enoteca 31,00 invariati. Nuova versione delle regole valida dal 2026-12-02 (la precedente resta per ricalcolare i prezzi passati). Ricarico enoteca calcolato sul prezzo in carta arrotondato (scelta provvisoria di Claude, da confermare). **`calcola_prezzi` su Supabase non è ancora allineata**: va aggiornata con approvazione |
+| D15 | 2026-12-02 | Correggere A1-A4 e allineare D14 sul database | Risposta "Sì, correggi" | Migrazione `migrazione-2026-12-02-D14-A1-A4.sql`: transazione unica con verifiche che annullano tutto se falliscono. **Applicata su Supabase `Pennapp` il 2026-12-02** (nome `magazzino_d14_a1_a4`) dopo il collegamento del connettore; verifiche interne superate; T4, T5, T6, T7 e T10 passano sul database |
+| D16 | 2026-12-02 | Chiudere l'esposizione della vista ordini e fissare `set_updated_at` | Risposta "Sì, sistemale" | `v_orders_today` (nome, telefono, email clienti, ID Stripe) era SECURITY DEFINER e leggibile/scrivibile da `anon`: ora `security_invoker`, solo `SELECT` per `authenticated`, filtrata dalle regole staff di `orders`. `set_updated_at` con `search_path` fisso. `orders` era vuota: nessun dato esposto. Migrazione `sicurezza_ordini_vista_e_trigger` applicata e verificata; i due avvisi Supabase sono spariti |
+| D17 | 2026-12-02 | Chiudere `handle_new_user`, `rls_auto_enable` e `is_staff` alle chiamate dal sito | Risposta "Sì, chiudile" | `handle_new_user` e `rls_auto_enable` (sono trigger): nessun ruolo del sito può chiamarle, i trigger restano attivi. `is_staff`: tolta ad `anon`, **lasciata ad `authenticated`** perché la usano le regole di `bookings` e `restaurant_settings`. Restano volutamente aperte `staff_exists`, `get_public_config`, `get_availability`, `create_public_booking` (servono al sito senza login). Avvisi Supabase da 7+7 a 4+5 |
 
 ## Conflitti risolti
 
@@ -66,7 +71,7 @@ Verifica numerica: Chianti a 15,50 €, settore V → Osteria 46,50 €, Enoteca
 
 - Token economy: 20/giorno · 50/mese · premio a 60 — quali valori sono canonici?
 - Costo personale target: 33% (soluzione A) o 36% (soluzione B)?
-- Arrotondamento a 2 decimali: confermato? (`calcola_prezzi` usa `round(x, 2)`)
+- ~~Arrotondamento a 2 decimali: confermato?~~ Deciso con D14 (carta ai 50 centesimi per eccesso, il resto al centesimo).
 - Ruoli DB: `owner`/`staff` oggi; quando passare ad `admin`/`cucina`/`sala`/`bar`/`contabilità`?
 - Repository canonico: le skill vivono ora in `.agents/skills` della cartella attuale (D12). Resta da decidere se il codice del gestionale nasce in una nuova `app/` o dentro `Pennapp/`.
 - Quale POS: serve nome e documentazione API per l'adapter (D04 è solo "con API").
@@ -77,6 +82,11 @@ Verifica numerica: Chianti a 15,50 €, settore V → Osteria 46,50 €, Enoteca
 - 7 funzioni `security definer` eseguibili da anon e 7 da authenticated (pre-esistenti: `create_public_booking`, `get_availability`, `get_public_config`, `handle_new_user`, `is_staff`, `rls_auto_enable`, `staff_exists`). Alcune sono volute per la prenotazione pubblica; `handle_new_user`, `is_staff` e `rls_auto_enable` andrebbero limitate.
 - Protezione contro password trapelate disattivata in Auth.
 - Un FK senza indice su `bookings` e quattro policy con `auth.uid()` non wrapped in `(select ...)`: advisory pre-esistenti, non toccati.
+- 2026-12-02, trovati dal modello `algoritmo/` (dettagli in `algoritmo/REGISTRO.md`, passo 2). **Corretti il 2026-12-02** con la migrazione D15:
+  - A1: `prezzo_da_ultima_fattura` arrotonda il costo a 2 decimali.
+  - A2: una riga a prezzo 0 diventa il nuovo costo.
+  - A3: manca un vincolo tra il locale della fattura e quello dell'articolo.
+  - A4: lo storico prezzi riceve una riga anche se il costo non è cambiato.
 - Le nuove tabelle hanno RLS attivo con policy `tenant_isolato`; `prezzo_da_ultima_fattura()` non è richiamabile via RPC da anon/authenticated.
 
 ## Prossimo passo

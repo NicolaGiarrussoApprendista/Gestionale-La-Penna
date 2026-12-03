@@ -1,0 +1,21 @@
+{
+  "tenant": "esempio-new-york",
+  "nome": "Locale inventato a New York — solo per provare l'algoritmo",
+  "valuta": "USD",
+  "decimali": 2,
+  "imposte": { "aliquota": 8.875, "prezzi_con_imposta": false },
+  "versioni": [
+    {
+      "valida_dal": "2026-01-01",
+      "fonte": "Esempio: imposta fuori dal prezzo in carta, prezzi che finiscono in .95",
+      "settori": {
+        "food": { "nome": "Food", "param": { "margine": "72", "ricarico_catering": "40" } }
+      },
+      "uscite": [
+        { "id": "menu_price", "base": "costo", "passi": [ { "op": "margine", "param": "margine" } ],
+          "arrotonda": { "finale": "0.95" } },
+        { "id": "catering_price", "base": "costo", "passi": [ { "op": "ricarico", "param": "ricarico_catering" } ] }
+      ]
+    }
+  ]
+}

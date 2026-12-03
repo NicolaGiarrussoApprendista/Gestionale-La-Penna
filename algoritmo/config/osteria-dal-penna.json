@@ -1,0 +1,55 @@
+{
+  "tenant": "osteria-dal-penna",
+  "nome": "Osteria dal Penna",
+  "valuta": "EUR",
+  "decimali": 2,
+  "imposte": { "aliquota": 22, "prezzi_con_imposta": true },
+  "costo": { "politica": "ultima_fattura", "decimali": 4, "prezzo_zero": "ignora" },
+  "versioni": [
+    {
+      "valida_dal": "2026-11-26",
+      "fonte": "Foglio LEGENDA di Archivio Articoli + ricalcolaDerivate() di aggiorna-prezzi.js (D07). Identica a public.calcola_prezzi su Supabase",
+      "settori": {
+        "V": { "nome": "Vino",        "codici": [0, 999],     "param": { "trasferimento": "5", "vendita": "50" } },
+        "B": { "nome": "Bar",         "codici": [1000, 1999], "param": { "trasferimento": "5", "vendita": "75" } },
+        "A": { "nome": "Alimentare",  "codici": [2000, 2999], "param": { "trasferimento": "5", "vendita": "75" } },
+        "P": { "nome": "Prestazioni", "codici": [3000, 3100], "param": { "trasferimento": "0", "vendita": "25" } },
+        "C": { "nome": "Cespiti",     "codici": [5000, 5999], "param": { "trasferimento": "5", "vendita": "20" } }
+      },
+      "uscite": [
+        { "id": "valore_unitario",   "base": "costo", "passi": [] },
+        { "id": "trasferimento_iva", "base": "costo", "passi": [ { "op": "ricarico", "param": "trasferimento" } ] },
+        { "id": "vendita_botega",    "base": "costo", "passi": [ { "op": "ricarico", "param": "vendita" } ] },
+        { "id": "prezzo_osteria",    "settori": ["V"], "base": "costo", "passi": [ { "op": "moltiplica", "valore": "3" } ] },
+        { "id": "prezzo_glovo",      "settori": ["V"], "base": "costo", "passi": [ { "op": "moltiplica", "valore": "2.25" } ] },
+        { "id": "prezzo_enoteca",    "settori": ["V"], "base": "costo", "passi": [ { "op": "moltiplica", "valore": "2" } ] },
+        { "id": "ricarico_enoteca",  "settori": ["V"], "base": "prezzo_enoteca",
+          "passi": [ { "op": "percento", "valore": "25" }, { "op": "togli_percento", "valore": "22" } ] }
+      ]
+    },
+    {
+      "valida_dal": "2026-12-02",
+      "fonte": "D14: prezzi in carta (Osteria, Glovo, Enoteca) arrotondati ai 50 centesimi per eccesso; ricarico enoteca sul prezzo in carta arrotondato. A1: valore unitario (costo) a 4 decimali",
+      "settori": {
+        "V": { "nome": "Vino",        "codici": [0, 999],     "param": { "trasferimento": "5", "vendita": "50" } },
+        "B": { "nome": "Bar",         "codici": [1000, 1999], "param": { "trasferimento": "5", "vendita": "75" } },
+        "A": { "nome": "Alimentare",  "codici": [2000, 2999], "param": { "trasferimento": "5", "vendita": "75" } },
+        "P": { "nome": "Prestazioni", "codici": [3000, 3100], "param": { "trasferimento": "0", "vendita": "25" } },
+        "C": { "nome": "Cespiti",     "codici": [5000, 5999], "param": { "trasferimento": "5", "vendita": "20" } }
+      },
+      "uscite": [
+        { "id": "valore_unitario",   "base": "costo", "passi": [], "decimali": 4 },
+        { "id": "trasferimento_iva", "base": "costo", "passi": [ { "op": "ricarico", "param": "trasferimento" } ] },
+        { "id": "vendita_botega",    "base": "costo", "passi": [ { "op": "ricarico", "param": "vendita" } ] },
+        { "id": "prezzo_osteria",    "settori": ["V"], "base": "costo", "passi": [ { "op": "moltiplica", "valore": "3" } ],
+          "arrotonda": { "passo": "0.50", "modo": "su" } },
+        { "id": "prezzo_glovo",      "settori": ["V"], "base": "costo", "passi": [ { "op": "moltiplica", "valore": "2.25" } ],
+          "arrotonda": { "passo": "0.50", "modo": "su" } },
+        { "id": "prezzo_enoteca",    "settori": ["V"], "base": "costo", "passi": [ { "op": "moltiplica", "valore": "2" } ],
+          "arrotonda": { "passo": "0.50", "modo": "su" } },
+        { "id": "ricarico_enoteca",  "settori": ["V"], "base": "prezzo_enoteca", "base_arrotondata": true,
+          "passi": [ { "op": "percento", "valore": "25" }, { "op": "togli_percento", "valore": "22" } ] }
+      ]
+    }
+  ]
+}
