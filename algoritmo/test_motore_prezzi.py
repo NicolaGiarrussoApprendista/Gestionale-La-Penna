@@ -66,9 +66,9 @@ class TestOsteriaDalPenna(unittest.TestCase):
         self.assertEqual(prezzi(PENNA, "A", "0.029", PRIMA_D14)["valore_unitario"], D("0.03"))   # difetto del DB fino al 01-12
         self.assertEqual(prezzi(PENNA, "A", "0.029")["valore_unitario"], D("0.0290"))
 
-    def test_D14_ricarico_sul_prezzo_in_carta(self):
-        p = prezzi(PENNA, "V", "15.60")                      # enoteca 31,20 → 31,50; ricarico 31,50 × 0,25 × 0,78
-        self.assertEqual((p["prezzo_enoteca"], p["ricarico_enoteca"]), (D("31.50"), D("6.14")))
+    def test_1b_ricarico_sul_prezzo_enoteca_esatto(self):
+        p = prezzi(PENNA, "V", "15.60")                      # carta 31,20 → 31,50; ricarico sul 31,20 esatto × 0,25 × 0,78
+        self.assertEqual((p["prezzo_enoteca"], p["ricarico_enoteca"]), (D("31.50"), D("6.08")))   # non 6,14 (risposta 1b)
 
     def test_D14_su_3000_costi(self):
         mezzo = lambda x: ((x / D("0.5")).to_integral_value(rounding=ROUND_CEILING) * D("0.5")).quantize(D("0.01"))
@@ -79,7 +79,7 @@ class TestOsteriaDalPenna(unittest.TestCase):
                 atteso["prezzo_osteria"] = mezzo(c * 3)
                 atteso["prezzo_glovo"] = mezzo(c * D("2.25"))
                 atteso["prezzo_enoteca"] = mezzo(c * 2)
-                atteso["ricarico_enoteca"] = r2(atteso["prezzo_enoteca"] * D("0.25") * D("0.78"))
+                # ricarico_enoteca: come prima, sul prezzo enoteca esatto (1b)
             self.assertEqual(prezzi(PENNA, settore, c), atteso, f"costo {c} settore {settore}")
 
     def test_T2_alimentare(self):
@@ -135,7 +135,8 @@ class TestTempo(unittest.TestCase):
 
     def test_prima_delle_regole_errore(self):
         with self.assertRaises(ErroreRegole):
-            prezzi(self.cfg, "V", "15.50", date(2026, 11, 25))
+            prezzi(self.cfg, "V", "15.50", date(2026, 1, 20))         # LEGENDA in uso dal 21-01-2026
+        self.assertEqual(calcola_prezzi(self.cfg, "V", "15.50", date(2026, 1, 21))["regole_dal"], "2026-01-21")
 
 
 class TestNessunNumeroInventato(unittest.TestCase):

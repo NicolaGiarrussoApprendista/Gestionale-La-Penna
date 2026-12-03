@@ -5,7 +5,7 @@ Uscita: costo unitario esatto a 4 decimali + storico degli eventi «costo cambia
 calcolati dal motore alla data di ogni evento.
 
 Riga di documento (dict):
-  tenant, articolo, tipo ("fattura" | "ddt" | ...), documento, riga, data "AAAA-MM-GG",
+  tenant, articolo, tipo ("fattura" | "ddt" | "nota_credito" | ...), documento, riga, data "AAAA-MM-GG",
   quantita, prezzo (listino unitario), [registrato_il ISO], [valuta, cambio]
 """
 from __future__ import annotations
@@ -39,9 +39,9 @@ def _righe_utili(config: dict, articolo: str, righe: list[dict], alla_data: date
     for r in righe:
         if r.get("articolo") != articolo:
             continue
-        if r.get("tenant") != tenant:                        # T10: mai mescolare locali, nemmeno per sbaglio
-            raise ErroreRegole(f"riga del locale {r.get('tenant')!r} passata al locale {tenant!r}: calcolo fermato")
-        if r.get("tipo") != "fattura":                       # D03 / T8: il DDT muove la giacenza, non il prezzo
+        if r.get("tenant") != tenant:                        # T10 + risposta 3b: le righe di un altro locale non esistono
+            continue                                         # per questo locale (come il DB: filtro sul tenant)
+        if r.get("tipo") != "fattura":                       # D03 / T8 / 3b: DDT e note di credito muovono la giacenza, non il costo
             continue
         if alla_data and date.fromisoformat(r["data"]) > alla_data:
             continue                                         # invariante 5: il futuro non cambia il passato
@@ -57,7 +57,7 @@ def _righe_utili(config: dict, articolo: str, righe: list[dict], alla_data: date
 def _prezzo_locale(config: dict, r: dict) -> Decimal:
     prezzo = _d(r["prezzo"])
     if prezzo < 0:
-        raise ErroreRegole(f"documento {r['documento']}: prezzo negativo (le note di credito non sono ancora gestite)")
+        raise ErroreRegole(f"documento {r['documento']}: prezzo negativo (le note di credito vanno registrate con tipo 'nota_credito': muovono solo le scorte, 3b)")
     valuta = r.get("valuta", config.get("valuta"))
     if valuta != config.get("valuta"):
         if r.get("cambio") is None:
@@ -87,15 +87,34 @@ def _costo_da(config: dict, pol: dict, righe: list[dict], alla_data: date) -> tu
     return (tot_v / tot_q).quantize(q, rounding=ROUND_HALF_UP), sorted({str(r["documento"]) for r in utili})
 
 
-def costo_articolo(config: dict, articolo: str, righe: list[dict], alla_data: date | None = None) -> dict:
-    """Costo corrente dell'articolo alla data, con la politica del locale (default: ultima fattura, D03)."""
+def _manuale(pol: dict, costo_manuale) -> Decimal | None:
+    if costo_manuale is None:
+        return None
+    return _d(costo_manuale).quantize(Decimal(1).scaleb(-int(pol["decimali"])), rounding=ROUND_HALF_UP)
+
+
+def costo_articolo(config: dict, articolo: str, righe: list[dict], alla_data: date | None = None,
+                   costo_manuale=None) -> dict:
+    """Costo corrente dell'articolo alla data, con la politica del locale (default: ultima fattura, D03).
+
+    costo_manuale: il costo scritto a mano sull'articolo prima di ogni fattura. Risposta 2b: se non resta
+    nessuna fattura (es. l'unica è stata cancellata) vale quello, come fa il DB con valore_precedente.
+    È un dato, non un numero inventato: senza di esso e senza fatture il calcolo si ferma (T7).
+    """
     alla_data = alla_data or date.today()
     pol = _politica(config)
-    costo, fonti = _costo_da(config, pol, _righe_utili(config, articolo, righe, alla_data), alla_data)
-    return {"articolo": articolo, "costo": costo, "politica": pol["politica"], "fonti": fonti, "alla_data": alla_data.isoformat()}
+    try:
+        costo, fonti = _costo_da(config, pol, _righe_utili(config, articolo, righe, alla_data), alla_data)
+        politica = pol["politica"]
+    except ErroreRegole as e:
+        if costo_manuale is None or "nessuna fattura" not in str(e):
+            raise
+        costo, fonti, politica = _manuale(pol, costo_manuale), [], "manuale"
+    return {"articolo": articolo, "costo": costo, "politica": politica, "fonti": fonti, "alla_data": alla_data.isoformat()}
 
 
-def storico_costi(config: dict, articolo: str, settore: str, righe: list[dict], alla_data: date | None = None) -> list[dict]:
+def storico_costi(config: dict, articolo: str, settore: str, righe: list[dict], alla_data: date | None = None,
+                  costo_manuale=None) -> list[dict]:
     """Eventi «costo cambiato» in ordine di tempo: invariante 2, memoria di ogni cambiamento.
 
     Un evento nasce solo se il costo cambia davvero (niente righe di storico doppie).
@@ -104,7 +123,7 @@ def storico_costi(config: dict, articolo: str, settore: str, righe: list[dict], 
     alla_data = alla_data or date.today()
     pol = _politica(config)
     utili = _righe_utili(config, articolo, righe, alla_data)
-    eventi, precedente = [], None
+    eventi, precedente = [], _manuale(pol, costo_manuale)   # 2b: il primo evento parte dal costo scritto a mano
     for i, r in enumerate(utili):
         giorno = date.fromisoformat(r["data"])
         try:

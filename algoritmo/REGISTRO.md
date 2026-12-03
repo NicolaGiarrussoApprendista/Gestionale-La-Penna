@@ -153,3 +153,52 @@ Ogni passo: cosa è cambiato, perché, come è stato verificato, cosa resta aper
   - i trigger `on_auth_user_created` ed `ensure_rls` sono ancora attivi;
   - avvisi Supabase scesi da 7+7 a 4+5.
 - **Non provato direttamente**: una registrazione vera, perché avrebbe creato un utente. Il trigger continua a funzionare per come lavora Postgres, che controlla il permesso di esecuzione solo quando il trigger viene creato.
+
+## Passo 2.2 — 2026-12-03 — risposte dell'utente: 1b, 21-1, 3b
+
+- **1b, ricarico enoteca sul prezzo esatto.** Corregge la scelta provvisoria di D14 (ricarico sul prezzo in carta arrotondato).
+  - Tolto `base_arrotondata` da `ricarico_enoteca` nella versione 2026-12-02.
+  - Ho corretto la versione esistente invece di crearne una nuova (eccezione all'invariante 5). Motivo: su Supabase `articoli`, `fatture` e `prezzi_storico` hanno 0 righe, quindi nessun prezzo è mai stato calcolato con la regola provvisoria e nessun prezzo passato cambia.
+  - Esempio: costo 15,60 € → enoteca in carta 31,50 €, ricarico **6,08 €** (prima 6,14 €). Chianti 15,50 € invariato (6,05 €).
+- **21-1, LEGENDA in uso dal 21-01-2026.** La prima versione delle regole ora vale dal `2026-01-21` invece che dal 26-11.
+  - Interpretato come 21 gennaio **2026** (l'anno non era scritto).
+  - Effetto: le fatture tra il 21-01 e il 25-11 ora producono prezzi nello storico; prima del 21-01 il costo viene registrato ma i prezzi restano vuoti.
+  - Il database non ha date di validità per la LEGENDA: arriveranno con il passo 8 (regole in tabelle).
+- **3b, la nota di credito muove solo le scorte.** Nel modello una riga con tipo `nota_credito` non cambia il costo, come il DDT.
+  - Una riga di **fattura** con prezzo negativo resta un errore, che ora dice di registrarla come nota di credito.
+  - Il movimento di scorta della nota arriverà con il passo 6.
+- **Prove**: 37 OK (+2: nota di credito, fattura prima della LEGENDA). Mutazioni scoperte: rimettere `base_arrotondata` (3 prove falliscono), riportare la data al 26-11 (3 prove), contare la nota come fattura (1 prova).
+- **Database**: migrazione `risposte_1b_3b_ricarico_nota_credito` (file `migrazione-2026-12-03-risposte-1b-3b.sql`) **applicata il 2026-12-03** dopo "Sì, applicala".
+  - `calcola_prezzi` con il ricarico sul prezzo esatto: 15,60 € → ricarico 6,08 €.
+  - Nuova colonna `fatture.tipo` (`fattura` | `nota_credito`, predefinito `fattura`); il tipo non si cambia se il documento ha già righe.
+  - Il costo viene solo dalle fatture: in `prezzo_da_ultima_fattura` e nei tre trigger che la richiamano (riga inserita, data cambiata, documento cancellato).
+  - Verifiche interne superate con dati di prova poi cancellati: nota dopo la fattura, nota su articolo senza fatture, data della nota cambiata, cambio di tipo bloccato, cancellazione della fattura con ripiego sulla fattura precedente. Dopo: 0 locali di prova, 0 articoli, 0 fatture.
+- **Trovato durante l'applicazione**: il 2026-12-02 alle 23:33 UTC, dopo D17, sono state applicate 10 migrazioni che non sono in questa cartella: `gestionale_20261127`, `sito_20261128`, `sala_20261129`, `operativita_mobile_20261130` (2 parti), `sicurezza_pennassist_20261201`, due correzioni dei profili, `ordini_asporto_sito`, `seme_locali_dal_penna`, `seme_pizze_del_sito`.
+  - Hanno cambiato il flusso dei prezzi. `prezzo_da_ultima_fattura` aggiorna solo il costo; le derivate le calcola il trigger `articoli_derivate` e lo storico lo scrive `articoli_storico`; `ristoranti_legenda` crea la LEGENDA di ogni nuovo locale.
+  - I primi due tentativi di applicazione sono stati fermati dalle verifiche e annullati, senza cambiare nulla: la mia funzione avrebbe sovrascritto quella nuova e duplicato lo storico. La migrazione è stata riscritta sopra lo stato reale del database.
+  - Da allineare: `schema-magazzino.sql` e il modello `algoritmo/` descrivono ancora il flusso del 2 dicembre. Con la nuova funzione, un articolo di un altro locale non dà più errore esplicito (T10): non aggiorna niente e non dice niente. Il trigger `fatture_righe_stesso_tenant` impedisce comunque di mescolare i locali.
+  - Avvisi Supabase sulle funzioni SECURITY DEFINER saliti da 4+5 a 10+22, tutti per funzioni nuove di quelle migrazioni (`sito_*`, `registra_*`, `carica_bolla`, ...). Nessuno per le funzioni toccate qui.
+
+## Passo 2.3 — 2026-12-03 — riallineamento al database (risposta "Sì, riallinea")
+
+- **`schema-magazzino.sql` riscritto** come **fotografia** del database letta dal catalogo di Postgres. Non è più uno script da rilanciare: il database si ricostruisce con le migrazioni registrate su Supabase.
+  - Contiene 9 tabelle del modulo: ristoranti, accessi_locali, leggenda_ricarichi, fornitori, articoli, fatture, fatture_righe, movimenti_scorte, prezzi_storico. Contiene anche la vista `articoli_con_giacenza` e tutte le funzioni, i trigger e le regole di accesso del modulo.
+  - In testa: il flusso del prezzo, l'ordine delle migrazioni e l'elenco delle altre 24 tabelle e viste, che appartengono ad altri moduli.
+  - Novità rispetto al file vecchio:
+    - più locali per utente (`accessi_locali`, intestazione `x-pennapp-locale`);
+    - per le fatture si legge, si scrive e si modifica nel proprio locale, ma cancella solo il titolare;
+    - il numero di fattura è unico per anno;
+    - nuove colonne `autore`, `scorta_minima`, contenuto in kg/lt, `prezzo_carta`;
+    - il movimento di scorta ammette `ddt`.
+- **Modello**: +2 prove (fattura cancellata, data cambiata) che rispecchiano i nuovi trigger: 39 OK. Nuova sezione «Confronto con il database» in `README.md`, con le 3 divergenze ancora aperte: prezzi dello storico alla data di oggi invece che a quella della fattura, ripiego sul valore precedente, nessun errore per l'articolo di un altro locale.
+- **Resta per il passo 6**: `movimenti_scorte.motivo` non prevede ancora la nota di credito (3b: la nota muove le scorte).
+
+## Passo 2.4 — 2026-12-03 — divergenze decise: 1a, 2b, 3b (D19)
+
+- **1a, storico alla data della fattura.** Il modello lo faceva già. Per il database ho preparato `migrazione-2026-12-03-storico-alla-data-fattura.sql`: `articoli_storico` calcola i prezzi con le regole della data della fattura di origine; senza fattura, cioè costo manuale o ripiego, usa le regole di oggi.
+  - Verifiche incluse: fattura del 25-11 caricata oggi → articolo Glovo 35,00 (regole di oggi), storico Glovo 34,88 (regole del 25-11); costo manuale → storico con le regole di oggi; T10.
+  - Primo tentativo bloccato dal controllo dei permessi di Claude Code. **Applicata il 2026-12-03** dopo "Sì, applicala" (migrazione `storico_prezzi_alla_data_fattura`): verifiche interne superate, dati di prova cancellati (0 locali di prova, 0 articoli, 0 fatture, 0 righe di storico). `schema-magazzino.sql` aggiornato.
+- **2b, ripiego sul costo di prima.** `costo_articolo` e `storico_costi` accettano `costo_manuale`. Vale solo se non resta nessuna fattura; la fattura vince sempre. Senza fatture e senza costo manuale resta l'errore di T7.
+- **3b, righe di un altro locale ignorate.** `_righe_utili` le scarta invece di fermarsi. Il risultato coincide con il database: per il locale non c'è nessuna fattura e l'errore è lo stesso.
+- **Correzione di un errore mio (passo 2.3)**: avevo scritto che il database, su un articolo di un altro locale, «non aggiorna nulla e non lo segnala». In realtà si ferma con «Nessuna fattura trovata», perché non trova fatture di quel locale per l'articolo. Corretti `schema-magazzino.sql`, `TEST-magazzino.md` e `README.md`. La migrazione 1a lo verifica.
+- **Prove**: 40 OK (+1: costo manuale). Mutazioni scoperte: fermarsi sulle righe estranee (1 prova), ignorare il costo manuale (1 prova), non partire dal costo manuale nello storico (1 prova).

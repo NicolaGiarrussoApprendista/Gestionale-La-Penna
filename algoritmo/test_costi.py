@@ -43,12 +43,39 @@ class TestFonteDelPrezzo(unittest.TestCase):
                          [("2026-10-31", D("14.0000"), "FT-2026-1031"), ("2026-11-25", D("15.5000"), "FT-2026-1125")])
         self.assertEqual(ev[1]["da"], D("14.0000"))
         self.assertEqual(ev[1]["variazione_pct"], D("10.71"))
-        self.assertIsNone(ev[1]["prezzi"])               # prima del 26-11 non c'è una LEGENDA registrata: nessun prezzo inventato
+        self.assertEqual((ev[1]["regole_dal"], ev[1]["prezzi"]["prezzo_osteria"]), ("2026-01-21", D("46.50")))  # LEGENDA dal 21-01
+
+    def test_prima_della_legenda_nessun_prezzo(self):
+        ev = storico_costi(PENNA, "WINE001", "V", [riga("FT-2026-0115", "2026-01-15", "13.00")], OGGI)
+        self.assertEqual((ev[0]["a"], ev[0]["prezzi"]), (D("13.0000"), None))   # costo sì, prezzi no: niente regole inventate
+
+    def test_fattura_cancellata_torna_alla_precedente(self):
+        # come il trigger fatture_prima_di_cancellare del DB: senza la fattura del 25-11 vince quella del 31-10
+        senza = [r for r in RIGHE_A if r["documento"] != "FT-2026-1125"]
+        self.assertEqual(costo_articolo(PENNA, "WINE001", senza, OGGI)["costo"], D("14.0000"))
+
+    def test_2b_unica_fattura_cancellata_torna_al_costo_manuale(self):
+        c = costo_articolo(PENNA, "WINE001", [], OGGI, costo_manuale="13.00")
+        self.assertEqual((c["costo"], c["politica"], c["fonti"]), (D("13.0000"), "manuale", []))
+        con_fattura = costo_articolo(PENNA, "WINE001", RIGHE_A, OGGI, costo_manuale="13.00")
+        self.assertEqual(con_fattura["costo"], D("15.5000"))  # la fattura vince sempre sul costo manuale
+        ev = storico_costi(PENNA, "WINE001", "V", RIGHE_A, OGGI, costo_manuale="13.00")
+        self.assertEqual((ev[0]["da"], ev[0]["a"]), (D("13.0000"), D("14.0000")))
+
+    def test_data_fattura_cambiata_ricalcola(self):
+        # come il trigger fatture_data_cambiata: se la fattura da 14,00 passa a dicembre, diventa l'ultima
+        spostata = [dict(r, data="2026-12-01") if r["documento"] == "FT-2026-1031" else r for r in RIGHE_A]
+        self.assertEqual(costo_articolo(PENNA, "WINE001", spostata, OGGI)["costo"], D("14.0000"))
+
+    def test_3b_nota_di_credito_non_tocca_il_costo(self):
+        righe = RIGHE_A + [riga("NC-2026-1201", "2026-12-01", "12.00", tipo="nota_credito")]
+        self.assertEqual(costo_articolo(PENNA, "WINE001", righe, OGGI)["costo"], D("15.5000"))
+        self.assertEqual(len(storico_costi(PENNA, "WINE001", "V", righe, OGGI)), 2)   # nessun evento dalla nota
 
     def test_storico_usa_le_regole_della_data(self):
         righe = RIGHE_A + [riga("FT-2026-1201", "2026-12-01", "16.10"), riga("FT-2026-1202", "2026-12-02", "16.30")]
         ev = storico_costi(PENNA, "WINE001", "V", righe, OGGI)
-        self.assertEqual((ev[-2]["regole_dal"], ev[-2]["prezzi"]["prezzo_glovo"]), ("2026-11-26", D("36.23")))  # 36,225 al centesimo
+        self.assertEqual((ev[-2]["regole_dal"], ev[-2]["prezzi"]["prezzo_glovo"]), ("2026-01-21", D("36.23")))  # 36,225 al centesimo
         self.assertEqual((ev[-1]["regole_dal"], ev[-1]["prezzi"]["prezzo_glovo"]), ("2026-12-02", D("37.00")))  # 36,675 → D14
 
     def test_T7_nessuna_fattura_errore(self):
@@ -105,9 +132,11 @@ class TestLocaliSeparati(unittest.TestCase):
         self.assertEqual(calcola_prezzi(PENNA, "V", a, OGGI)["prezzi"]["prezzo_osteria"], D("46.50"))
         self.assertEqual(calcola_prezzi(self.B, "V", b, OGGI)["prezzi"]["prezzo_osteria"], D("60.00"))
 
-    def test_T10_righe_di_un_altro_locale_fermano_il_calcolo(self):
-        with self.assertRaises(ErroreRegole):
-            costo_articolo(PENNA, "WINE001", RIGHE_A + self.righe_B, OGGI)
+    def test_T10_righe_di_un_altro_locale_ignorate(self):
+        # risposta 3b: come il DB, le righe del locale B non contano per il locale A
+        self.assertEqual(costo_articolo(PENNA, "WINE001", RIGHE_A + self.righe_B, OGGI)["costo"], D("15.5000"))
+        with self.assertRaises(ErroreRegole):                # solo righe di B: per A non c'è nessuna fattura
+            costo_articolo(PENNA, "WINE001", self.righe_B, OGGI)
 
 
 class TestAltrePolitiche(unittest.TestCase):
